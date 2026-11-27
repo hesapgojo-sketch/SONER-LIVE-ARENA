@@ -17,20 +17,28 @@ function send(res, event) {
 function broadcast(event) {
   for (const res of clients) send(res, event);
 }
-function json(res, status, body) {
-  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": ALLOWED_ORIGIN, "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Cache-Control": "no-store" });
+function corsOrigin(req) {
+  const origin = req.headers.origin || "";
+  if (origin === ALLOWED_ORIGIN || origin === `http://127.0.0.1:${PORT}` || origin === `http://localhost:${PORT}`) return origin;
+  return "";
+}
+function json(req, res, status, body) {
+  const allowed = corsOrigin(req);
+  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+  if (allowed) { headers["Access-Control-Allow-Origin"] = allowed; headers["Vary"] = "Origin"; }
+  res.writeHead(status, headers);
   res.end(JSON.stringify(body));
 }
 const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && (req.url === "/" || req.url === "/index.html")) {
-    try { const html = await readFile(resolve(ROOT, "index.html")); res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }); return res.end(html); } catch { return json(res, 500, { error: "index.html bulunamadı" }); }
+    try { const html = await readFile(resolve(ROOT, "index.html")); res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }); return res.end(html); } catch { return json(req, res, 500, { error: "index.html bulunamadı" }); }
   }
   const origin = req.headers.origin || "";
   if (origin && origin !== ALLOWED_ORIGIN && origin !== `http://127.0.0.1:${PORT}`) return json(res, 403, { error: "Origin not allowed" });
   if (req.method === "OPTIONS") return json(res, 204, {});
   if (req.url === "/health" && req.method === "GET") return json(res, 200, { ok: true, connected: !!connection, username: connectedUser });
   if (req.url === "/events" && req.method === "GET") {
-    res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", "Connection": "keep-alive", "Access-Control-Allow-Origin": ALLOWED_ORIGIN });
+    res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", "Connection": "keep-alive", "Access-Control-Allow-Origin": corsOrigin(req) || "null", "Vary": "Origin" });
     res.write(": connected\n\n");
     clients.add(res);
     req.on("close", () => clients.delete(res));
