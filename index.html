@@ -55,6 +55,7 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,8vw,46px);line-height:1;margin
 <section class="giftpanel"><div class="liketop"><span>👑 KRALİYET VIP HEDİYELERİ</span><span id="giftStatus">KİŞİYE ÖZEL</span></div><div class="gifttext" id="giftMessage" style="margin-top:8px">Hediye atan kişi kendi VIP unvanını, özel sahne efektini ve destekçi sıralamasındaki yerini kazanır. Hediye oyun puanı vermez.</div><div class="milestones" style="margin-top:10px"><div class="mile"><b>🌟 IŞIK</b>VIP destekçi</div><div class="mile"><b>🛡️ MUHAFIZ</b>Özel unvan</div><div class="mile"><b>🔥 ANKA</b>Görkemli giriş</div></div><div class="vipboard"><div class="paneltitle">💎 KRALİYET DESTEKÇİLERİ</div><div id="vipLeaderboard"><div class="locked">Henüz hediye gönderilmedi</div></div></div></section><div class="viptoast" id="vipToast"><strong id="vipToastTitle"></strong><span id="vipToastText"></span></div>
 <section class="likepanel"><div class="liketop"><span>💗 YENİ SORU HEDEFİ</span><span id="likeCount">0 / 200</span></div><div class="likebar"><i id="likeFill"></i></div><div class="likefoot" id="likeMessage">Yeni soruyu açmak için topluca 200 beğeni gönderin!</div><div class="likefoot">Beğeniler birleşir, bütün izleyiciler birlikte ödül açar!</div></section>
 <section class="voicepanel"><div class="voicehead"><strong>🎙️ BİLGİ TAHTI · KADIN SUNUCU</strong><span class="live" id="voiceStatus">SES KAPALI</span></div><div class="voicehint" id="voiceHint">Doğal, enerjik kadın sunucu tonu · Komik ve dozunda anonslar. Başlatmak için bir kez ses düğmesine dokun.</div><div class="voicecontrols"><button id="voiceToggle">🔊 SESİ ETKİNLEŞTİR</button><button id="voiceTest">🎧 SESİ DENE</button><button id="voiceMute">🔇 SUSTUR</button></div></section>
+<section class="voicepanel" id="tiktokBridgePanel"><div class="voicehead"><strong>🔗 GERÇEK TIKTOK LIVE BAĞLANTISI</strong><span class="live" id="bridgeStatus">KÖPRÜ BEKLENİYOR</span></div><div class="voicehint">Termux köprüsünü telefonda çalıştır. Sonra kendi TikTok kullanıcı adını yazıp bağlan. Yorumlar cevap olarak işlenir; yorumlar sesli okunmaz.</div><div class="controlrow" style="margin-top:9px"><input id="tiktokUser" placeholder="TikTok kullanıcı adı (@ olmadan)" autocomplete="off"><button id="bridgeConnect">YAYINA BAĞLAN</button></div><div class="voicehint" id="bridgeHint">Bağlantı adresi: 127.0.0.1:8787 · Yalnızca bu telefondaki yerel köprüye bağlanır.</div></section>
 <details class="controls"><summary>YAYINCI TEST PANELİ · DEMO</summary><p>Gerçek TikTok yayınına bağlı değildir. Tasarımı ve kelime bulma akışını denemek için örnek yorum gönder.</p><div class="controlrow"><input id="demoName" placeholder="TikTok kullanıcı adı" value="izleyici_01"><input id="demoAnswer" placeholder="Örn. Ankara"><button id="sendDemo">YORUM GÖNDER</button></div><div class="controlrow" style="margin-top:7px"><button id="reveal">SÜREYİ BİTİR / CEVAPLARI AÇ</button><button id="nextRound">SONRAKİ TUR</button><button id="reset">SIFIRLA</button><button id="demoLike">♥ +100 BEĞENİ (TEST)</button></div></details>
 <div class="foot">BİLGİ TAHTI · KELİME AVI · CANLI YAYIN ARAYÜZÜ ÖNİZLEMESİ</div>
 </main>
@@ -110,6 +111,36 @@ function submitAnswer(user,word){if(!active)return;addChat(user,word);const answ
 function endRound(){if(!active)return;active=false;clearInterval(timerId);const winners=Object.entries(roundScores).sort((a,b)=>b[1]-a[1]);if(winners[0]){const champ=winners[0][0];championBadge[champ]=true;speak("Ve turun şampiyonu belli oldu! Tebrikler "+champ+"! "+winners[0][1]+" puanla tahtın sahibi sensin!",true);$("champReward").textContent="👑 TUR ŞAMPİYONU · SONRAKİ TURDA ÖZEL GİRİŞ";$("throneBox").classList.add("championFx");$("bottomBanner").textContent="👑 TUR ŞAMPİYONU: @"+champ+" · ŞAMPİYON ROZETİ KAZANDI!";} else {speak("Süre doldu! Cevaplar açıklanıyor. Bu soruda taht biraz fazla sessiz kaldı!",true);} $("hint").textContent="SÜRE BİTTİ! Cevaplar açıldı. Yeni soruyu açmak için 200 BEĞENİ gerekiyor."; $("bottomBanner").textContent="💗 YENİ SORU İÇİN 200 BEĞENİ GÖNDERİN!";$("hiddenList").innerHTML=questions[qi].answers.filter(a=>!found[norm(a)]).map(a=>'<div class="answerrow"><span class="word">'+a.toLocaleUpperCase("tr-TR")+'</span><span class="user">Bulunamadı</span></div>').join("");}
 function startTimer(){clearInterval(timerId);timerId=setInterval(()=>{if(!active)return;seconds=Math.max(0,seconds-1);$("timer").textContent="00:"+String(seconds).padStart(2,"0");$("timerFill").style.width=(seconds/45*100)+"%";if(seconds===25&&!saidMidRound){saidMidRound=true;speak("Hadi bakalım! Zaman akıyor, klavyeler ısınsın. Taht sizi bekliyor!");}if(seconds===10&&!saidFinalCountdown){saidFinalCountdown=true;speak("Son on saniye! Cevapları görelim, taht boş kalmasın!");}if(seconds===0)endRound();},1000);}
 function nextRound(){if(!likeUnlocked)return;qi=(qi+1)%questions.length;roundNo++;found={};roundScores={};likes=0;likeUnlocked=false;saidMidRound=false;saidFinalCountdown=false;likeRewards={hint:false,time:false,bonus:false};seconds=45;active=true;$("timer").textContent="00:45";$("timerFill").style.width="100%";$("hint").textContent="Cevabını sohbete normal kelime olarak yaz. Cevaplar süre bitene kadar gizlidir.";$("chat").innerHTML="";$("bottomBanner").textContent="👑 KALAN KELİMELERİ BUL, TAHTA YÜKSEL!";renderSlots();startTimer();announceQuestion();}
+
+const BRIDGE="http://127.0.0.1:8787";
+let bridgeEvents=null;
+function bridgeStatus(text,ok=false){$("bridgeStatus").textContent=text;$("bridgeStatus").style.background=ok?"#075c36":"#64152c";}
+function startBridgeEvents(){
+ if(bridgeEvents)bridgeEvents.close();
+ bridgeEvents=new EventSource(BRIDGE+"/events");
+ bridgeEvents.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}
+  if(d.type==="status"){bridgeStatus(d.connected?"TIKTOK BAĞLI":"BAĞLANTI KOPTU",!!d.connected);$("bridgeHint").textContent=d.connected?"@"+d.username+" yayını dinleniyor.":"Köprü açık; TikTok LIVE bağlantısı bekleniyor.";}
+  if(d.type==="error"){$("bridgeHint").textContent="TikTok bağlantı hatası: "+d.message;bridgeStatus("HATA");}
+  if(d.type==="chat" && d.comment){submitAnswer(d.user||"izleyici",d.comment);}
+  if(d.type==="like" && d.count>0){addLikes(d.count);}
+  if(d.type==="gift"){addGift(d.user,d.coins,d.name);}
+ };
+ bridgeEvents.onerror=()=>bridgeStatus("KÖPRÜYE ULAŞILAMIYOR");
+}
+async function connectTikTok(){
+ const username=$("tiktokUser").value.trim().replace(/^@/,"");
+ if(!username){$("bridgeHint").textContent="Önce TikTok kullanıcı adını yaz.";return;}
+ bridgeStatus("BAĞLANIYOR");
+ try{
+  const r=await fetch(BRIDGE+"/connect",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username})});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||"Bağlantı kurulamadı");
+  $("bridgeHint").textContent="@"+username+" için bağlantı isteği gönderildi. Yayının LIVE ve herkese açık olması gerekir.";
+  startBridgeEvents();
+ }catch(e){bridgeStatus("BAĞLANAMADI");$("bridgeHint").textContent="Termux köprüsü çalışıyor mu? "+e.message;}
+}
+$("bridgeConnect").onclick=connectTikTok;
+startBridgeEvents();
 $("sendDemo").onclick=()=>{const u=$("demoName").value.trim().replace(/^@/,"")||"misafir";const a=$("demoAnswer").value.trim();if(a){submitAnswer(u,a);$("demoAnswer").value="";}};
 $("demoAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendDemo").click()});
 $("demoLike").onclick=()=>addLikes(10);$("reveal").onclick=endRound;$("nextRound").onclick=nextRound;$("reset").onclick=()=>{found={};scores={};roundScores={};supporters={};championBadge={};likes=0;likeUnlocked=false;roundNo=1;qi=0;active=true;seconds=45;$("timer").textContent="00:45";renderSlots();renderRanks();renderLikes();renderGift();startTimer();};
