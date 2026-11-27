@@ -16,7 +16,7 @@ npm start
 ```
 
 3. Termux açık kalsın. Sunucu yalnızca telefonda çalıştığı sürece aktiftir.
-4. Oyunu Chrome'da açıp TikTok kullanıcı adınızı bağlantı paneline yazın.
+4. Chrome'da **http://127.0.0.1:8787** adresini açın (GitHub Pages adresini değil). Bu yerel adres, Android Chrome'un ağ izinleri ve CORS engellerini önlemek için kullanılır.\n5. Oyundaki TikTok LIVE bağlantı paneline kendi yayın hesabınızın kullanıcı adını yazın.
 
 ## Güvenlik / sınırlar
 - TikTok şifresi veya oturum çerezi istenmez.
