@@ -22,7 +22,9 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 const server = http.createServer(async (req, res) => {
-  if (req.method === "GET" && (req.url === "/" || req.url === "/index.html")) {\n    try { const html = await readFile(resolve(ROOT, "index.html")); res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }); return res.end(html); } catch { return json(res, 500, { error: "index.html bulunamadı" }); }\n  }\n  const origin = req.headers.origin || "";
+  if (req.method === "GET" && (req.url === "/" || req.url === "/index.html")) {\n    try { const html = await readFile(resolve(ROOT, "index.html")); res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }); return res.end(html); } catch { return json(res, 500, { error: "index.html bulunamadı" }); }
+  }
+  const origin = req.headers.origin || "";
   if (origin && origin !== ALLOWED_ORIGIN && origin !== `http://127.0.0.1:${PORT}`) return json(res, 403, { error: "Origin not allowed" });
   if (req.method === "OPTIONS") return json(res, 204, {});
   if (req.url === "/health" && req.method === "GET") return json(res, 200, { ok: true, connected: !!connection, username: connectedUser });
