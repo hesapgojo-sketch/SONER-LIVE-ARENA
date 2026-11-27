@@ -27,6 +27,17 @@ button.active{background:linear-gradient(135deg,#087f9e,#5140a5);border-color:va
 #scoreline strong{color:var(--gold);font-size:15px}
 #leader{font-size:11px;color:#dce8ff;line-height:1.8}
 #leader b{color:var(--gold)}
+.bossHud{display:none;margin-top:9px;padding-top:8px;border-top:1px solid #ffffff1c}
+.bossHud.show{display:block}
+.bossTitle{display:flex;justify-content:space-between;font-size:10px;font-weight:900;letter-spacing:1px;color:#ffd6e6;margin-bottom:5px}
+.hpTrack,.energyTrack{height:11px;background:#070d1b;border:1px solid #ffffff22;border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 5px #0008}
+.hpFill{height:100%;width:100%;background:linear-gradient(90deg,#ff386f,#ff9b55);box-shadow:0 0 12px #ff386f;transition:width .25s}
+.energyFill{height:100%;width:0%;background:linear-gradient(90deg,#16c9ef,#8c72ff);box-shadow:0 0 12px #39e6ff;transition:width .2s}
+.bossHint{font-size:9px;color:#a9bad5;margin-top:5px}
+#battleFlash{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 48%,#ff397766,transparent 55%)}
+#battleFlash.hit{animation:flashHit .35s ease}
+@keyframes flashHit{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+#actions button{font-size:10px}
 #toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#071426ef;border:1px solid var(--cyan);border-radius:16px;padding:15px 22px;font-weight:950;letter-spacing:1px;display:none;text-align:center;box-shadow:0 0 35px #39e6ff66;z-index:8}
 #fortuneModal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:#020611e8;backdrop-filter:blur(12px)}
 .fortuneCard{width:min(430px,100%);max-height:94vh;overflow:auto;border:1px solid #d6a85d88;border-radius:24px;padding:20px;background:radial-gradient(circle at 50% 0%,#49305b,#10172e 58%,#080e1d);box-shadow:0 25px 90px #000c;text-align:center}
@@ -75,6 +86,12 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #405577;backgr
   <div class="center"><div class="panel" style="min-width:190px">
    <div id="scoreline"><span>🔵 MAVİ <strong id="blue">0</strong></span><span>🔴 KIRMIZI <strong id="red">0</strong></span></div>
    <div id="leader">🏆 Lider: <b id="leadername">Henüz yok</b><br>⏱️ <span id="timer">60</span> saniye</div>
+   <div class="bossHud" id="bossHud">
+    <div class="bossTitle"><span>🐉 ARENA BOSS'U</span><span><b id="bossHpText">100</b>% CAN</span></div>
+    <div class="hpTrack"><div class="hpFill" id="bossHpFill"></div></div>
+    <div class="bossHint">❤️ Beğeni: enerji · 💬 Yorum: saldırı · 🎁 Hediye: güçlü darbe</div>
+    <div class="energyTrack" style="margin-top:6px"><div class="energyFill" id="teamEnergy"></div></div>
+   </div>
   </div></div>
   <div id="modebar" style="margin-top:8px;pointer-events:auto">
    <button class="active" data-mode="race">🏁 PARKUR</button><button data-mode="teams">⚔️ TAKIM</button><button data-mode="tug">🪢 HALAT</button><button data-mode="survival">☄️ HAYATTA KAL</button><button data-mode="boss">🐉 BOSS</button>
@@ -83,12 +100,11 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #405577;backgr
  <div id="bottom">
   <div class="panel"><div id="feed"><b>SİSTEM:</b> Arena hazır. Test olaylarını kullanarak oyunu dene.</div></div>
   <div class="panel" id="actions">
-   <button id="comment">💬 YORUM</button><button id="like">❤️ BEĞENİ</button><button id="gift">🎁 HEDİYE</button><button id="joinbtn">➕ KATIL</button>
-   <button id="fortuneOpen">🔮 CANLI FAL BAK</button>
+   <button id="comment">💬 YORUM / SALDIR</button><button id="like">❤️ BEĞENİ / ENERJİ</button><button id="gift">🎁 HEDİYE / GÜÇ</button><button id="joinbtn">➕ SAVAŞA KATIL</button>
   </div>
  </div>
 </div>
-<div id="toast"></div>
+<div id="toast"></div><div id="battleFlash"></div>
 <div id="fortuneModal">
  <div class="fortuneCard">
   <div class="fortuneIcon">✦ ☕ ✦</div>
@@ -158,20 +174,47 @@ let selectedGender='male';
 let hero=makeDude('male',0x28dfff,0,3,1.15);
 const rivals=[];for(let i=0;i<7;i++){const a=i/7*Math.PI*2;rivals.push(makeDude(i%2?'female':'male',i%2?0xff4b9a:0x427bff,Math.cos(a)*4,Math.sin(a)*4,.82))}
 const obstacles=[];for(let i=0;i<9;i++){const o=new THREE.Mesh(new THREE.BoxGeometry(1.1,.8,.7),mat(i%2?0x7b3cff:0x12a9bd,.4));const a=i/9*Math.PI*2;o.position.set(Math.cos(a)*5,.3,Math.sin(a)*5);o.rotation.y=a;o.castShadow=true;scene.add(o);obstacles.push(o)}
-const boss=new THREE.Group();const bm=new THREE.Mesh(new THREE.IcosahedronGeometry(1.8,1),mat(0x9a36d9,.55));bm.position.y=2;boss.add(bm);const eyeMat=new THREE.MeshBasicMaterial({color:0xffe66d});for(let s of [-.55,.55]){const e=new THREE.Mesh(new THREE.SphereGeometry(.18,12,10),eyeMat);e.position.set(s,2.25,1.35);boss.add(e)}boss.visible=false;scene.add(boss);
+const boss=new THREE.Group();
+const bossSkin=mat(0x321b52,.42),bossArmor=mat(0x6b2d91,.62),bossGold=mat(0xffbd58,.72),bossEye=new THREE.MeshBasicMaterial({color:0xffd34d});
+const bossBody=new THREE.Mesh(new THREE.SphereGeometry(1.45,32,24),bossSkin);bossBody.scale.set(1.05,1.15,.82);bossBody.position.y=2.25;bossBody.castShadow=true;boss.add(bossBody);
+const bossChest=new THREE.Mesh(new THREE.SphereGeometry(.88,24,18),bossArmor);bossChest.scale.set(1,.85,.78);bossChest.position.set(0,2.12,.62);boss.add(bossChest);
+const bossHead=new THREE.Mesh(new THREE.SphereGeometry(.82,32,24),bossSkin);bossHead.scale.set(1.08,.82,1);bossHead.position.set(0,3.55,.72);bossHead.castShadow=true;boss.add(bossHead);
+const bossSnout=new THREE.Mesh(new THREE.ConeGeometry(.46,.9,6),bossArmor);bossSnout.rotation.x=Math.PI/2;bossSnout.position.set(0,3.28,1.45);boss.add(bossSnout);
+for(const s of [-1,1]){
+ const eye=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),bossEye);eye.position.set(s*.39,3.65,1.36);boss.add(eye);
+ const horn=new THREE.Mesh(new THREE.ConeGeometry(.19,.9,8),bossGold);horn.position.set(s*.53,4.35,.55);horn.rotation.z=s*-.35;boss.add(horn);
+ const wing=new THREE.Mesh(new THREE.ConeGeometry(1.2,2.15,5),bossArmor);wing.position.set(s*1.55,2.85,-.25);wing.rotation.z=s*-.95;wing.rotation.x=.25;boss.add(wing);
+ const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.85,6,12),bossSkin);arm.position.set(s*1.1,1.85,.35);arm.rotation.z=s*.55;boss.add(arm);
+}
+const bossAura=new THREE.Mesh(new THREE.TorusGeometry(2.25,.055,10,80),new THREE.MeshBasicMaterial({color:0xb14bff,transparent:true,opacity:.75}));bossAura.rotation.x=Math.PI/2;bossAura.position.y=.15;boss.add(bossAura);
+boss.visible=false;boss.position.set(0,0,-1.3);boss.scale.setScalar(1.05);scene.add(boss);
+let bossHit=0,teamEnergyValue=0;
 let mode='race',player='Misafir',blue=0,red=0,time=60,active=false,round=1,heroX=0,heroZ=3,progress=0,bossHP=100,players={};
 const $=id=>document.getElementById(id);
 function say(msg){$('feed').innerHTML=msg+'<br>'+$('feed').innerHTML.split('<br>').slice(0,4).join('<br>')}
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1300)}
 function updateScore(){$('blue').textContent=blue;$('red').textContent=red;$('timer').textContent=time}
-function reset(){blue=0;red=0;time=60;progress=0;bossHP=100;heroX=0;heroZ=3;hero.position.set(0,0,3);boss.visible=mode==='boss';obstacles.forEach((o,i)=>o.visible=mode==='race'||mode==='survival');$('round').textContent='MAÇ '+String(round).padStart(2,'0')+' · '+mode.toUpperCase();updateScore();active=true}
+function updateBossHud(){$('bossHpText').textContent=Math.ceil(bossHP);$('bossHpFill').style.width=Math.max(0,bossHP)+'%';$('teamEnergy').style.width=teamEnergyValue+'%';$('bossHud').classList.toggle('show',mode==='boss')}
+function bossHitEffect(power){bossHit=0.32;boss.scale.setScalar(1.05+Math.min(.22,power*.012));$('battleFlash').classList.remove('hit');void $('battleFlash').offsetWidth;$('battleFlash').classList.add('hit');toast(power>=15?'🔥 GÜÇLÜ DARBE!':'⚡ İSABET!')}
+function updateBossHud(){$('bossHpText').textContent=Math.ceil(bossHP);$('bossHpFill').style.width=Math.max(0,bossHP)+'%';$('teamEnergy').style.width=teamEnergyValue+'%';$('bossHud').classList.toggle('show',mode==='boss')}
+function reset(){blue=0;red=0;time=60;progress=0;bossHP=100;teamEnergyValue=0;heroX=0;heroZ=3;hero.position.set(0,0,3);boss.visible=mode==='boss';obstacles.forEach((o,i)=>o.visible=mode==='race'||mode==='survival');$('round').textContent='MAÇ '+String(round).padStart(2,'0')+' · '+mode.toUpperCase();updateScore();updateBossHud();active=true}
 function addPlayer(name){if(!players[name])players[name]={score:0,wins:0};$('leadername').textContent=name;say('<b>'+name+'</b> arenaya katıldı.')}
 function act(type,name=player){if(!active)reset();addPlayer(name);const p=players[name];let pts=0;
- if(type==='comment'){pts=mode==='tug'?3:mode==='boss'?4:2;if(mode==='race'){progress+=.7;hero.position.z-=.22}else if(mode==='teams'){blue+=2}else if(mode==='tug'){blue+=3}else if(mode==='survival'){heroX+=(Math.random()-.5)*1.2;heroZ-=.25}else{bossHP=Math.max(0,bossHP-4);}}
- if(type==='like'){pts=1;if(mode==='teams')blue+=1;else if(mode==='tug')blue+=1;else progress+=.15}
- if(type==='gift'){pts=12;if(mode==='boss'){bossHP=Math.max(0,bossHP-18)}else if(mode==='tug')blue+=12;else if(mode==='teams')blue+=10;else progress+=2;toast('ÖZEL GÜÇ AKTİF!')}
- if(type==='join'){pts=0;say('<b>'+name+'</b> yarışmacı listesine eklendi.')}
- p.score+=pts;if(type!=='join')say('<b>'+name+'</b> '+({comment:'yorum gönderdi',like:'beğeni bıraktı',gift:'hediye gönderdi'}[type])+' · +'+pts+' puan');
+ if(mode==='boss'){
+  if(type==='comment'){pts=2;bossHP=Math.max(0,bossHP-2);bossHitEffect(2);say('<b>'+name+'</b> saldırı yaptı · Boss -2%')}
+  if(type==='like'){pts=1;teamEnergyValue=Math.min(100,teamEnergyValue+2);if(teamEnergyValue>=100){teamEnergyValue=0;bossHP=Math.max(0,bossHP-8);bossHitEffect(8);say('<b>TAKIM GÜCÜ!</b> Ortak beğeni enerjisi özel saldırı yaptı · Boss -8%')}else say('<b>'+name+'</b> enerji verdi · Takım enerjisi %'+teamEnergyValue)}
+  if(type==='gift'){pts=12;bossHP=Math.max(0,bossHP-15);bossHitEffect(15);toast('✨ ÖZEL GÜÇ SALDIRISI!');say('<b>'+name+'</b> özel güç saldırısı yaptı · Boss -15%')}
+  if(type==='join'){pts=0;say('<b>'+name+'</b> savaşa katıldı.')}
+  p.score+=pts;updateBossHud();
+  if(bossHP<=0){active=false;toast('🏆 BOSS YENİLDİ!');say('<b>ZAFER!</b> İzleyiciler bossu birlikte yendi.');boss.visible=false}
+ }else{
+  if(type==='comment'){pts=mode==='tug'?3:2;if(mode==='race'){progress+=.7;hero.position.z-=.22}else if(mode==='teams'){blue+=2}else if(mode==='tug'){blue+=3}else if(mode==='survival'){heroX+=(Math.random()-.5)*1.2;heroZ-=.25}}
+  if(type==='like'){pts=1;if(mode==='teams'||mode==='tug')blue+=1;else progress+=.15}
+  if(type==='gift'){pts=12;if(mode==='tug')blue+=12;else if(mode==='teams')blue+=10;else progress+=2;toast('ÖZEL GÜÇ AKTİF!')}
+  if(type==='join'){pts=0;say('<b>'+name+'</b> yarışmacı listesine eklendi.')}
+  p.score+=pts;
+ }
+ if(type!=='join'&&mode!=='boss')say('<b>'+name+'</b> '+({comment:'yorum gönderdi',like:'beğeni bıraktı',gift:'hediye gönderdi'}[type])+' · +'+pts+' puan');
  if(mode==='teams'||mode==='tug')red=Math.max(red,Math.floor(Math.random()*blue*.75));$('leadername').textContent=Object.entries(players).sort((a,b)=>b[1].score-a[1].score)[0]?.[0]||'Henüz yok';updateScore();
 }
 $('comment').onclick=()=>act('comment');$('like').onclick=()=>act('like');$('gift').onclick=()=>act('gift');$('joinbtn').onclick=()=>act('join');
@@ -205,7 +248,7 @@ $('fortuneModal').addEventListener('click',e=>{if(e.target===$('fortuneModal'))$
 $('male').onclick=()=>{selectedGender='male';$('male').classList.add('selected');$('female').classList.remove('selected')};
 $('female').onclick=()=>{selectedGender='female';$('female').classList.add('selected');$('male').classList.remove('selected')};
 $('start').onclick=()=>{player=$('playername').value.trim()||'Misafir';scene.remove(hero);hero=makeDude(selectedGender,0x28dfff,0,3,1.15);$('join').style.display='none';addPlayer(player);say('<b>KARAKTER:</b> '+(selectedGender==='female'?'Kadın':'Erkek')+' seçildi.');reset();toast('ARENA BAŞLADI')};
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;round++;reset();toast(mode.toUpperCase())});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;round++;reset();toast(mode==='boss'?'BOSS SAVAŞI BAŞLADI':mode.toUpperCase())});
 function move(dx,dz){heroX=Math.max(-6,Math.min(6,heroX+dx));heroZ=Math.max(-6,Math.min(6,heroZ+dz));hero.position.x=heroX;hero.position.z=heroZ;progress+=.1}
 let touch=null;renderer.domElement.addEventListener('touchstart',e=>{touch={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});renderer.domElement.addEventListener('touchend',e=>{if(!touch)return;let dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;if(Math.abs(dx)+Math.abs(dy)>18)move(Math.sign(dx)*.65,Math.sign(dy)*.65);touch=null},{passive:true});
 window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')move(-.5,0);if(e.key==='ArrowRight'||e.key==='d')move(.5,0);if(e.key==='ArrowUp'||e.key==='w')move(0,-.5);if(e.key==='ArrowDown'||e.key==='s')move(0,.5)});
@@ -213,9 +256,9 @@ let last=0;function animate(t){requestAnimationFrame(animate);let dt=Math.min(.0
  hero.rotation.y=Math.sin(t*.001)*.12;hero.position.y=Math.abs(Math.sin(t*.004))*.06;
  rivals.forEach((r,i)=>{let a=t*.00035+i/7*Math.PI*2;r.position.x=Math.cos(a)*4;r.position.z=Math.sin(a)*4;r.rotation.y=-a});
  obstacles.forEach((o,i)=>{o.rotation.y+=dt*.18*(i%2?1:-1)});
- boss.rotation.y+=dt*.25;boss.position.y=mode==='boss'?Math.sin(t*.001)*.25:0;
+ boss.rotation.y+=dt*.25;boss.position.y=mode==='boss'?Math.sin(t*.001)*.25:0;if(bossHit>0){bossHit=Math.max(0,bossHit-dt);boss.scale.lerp(new THREE.Vector3(1.05,1.05,1.05),dt*7)}
  camera.position.x=Math.sin(t*.00015)*.7;camera.lookAt(0,1.05,0);renderer.render(scene,camera);
- if(active&&t%1000<18){time=Math.max(0,time-1);updateScore();if(time===0){active=false;round++;toast('MAÇ TAMAMLANDI');say('<b>SONUÇ:</b> Maç sona erdi. Yeni tur için mod seç.')}}}
+ if(active&&t%1000<18){time=Math.max(0,time-1);updateScore();if(time===0){active=false;round++;toast(mode==='boss'?'SÜRE DOLDU':'MAÇ TAMAMLANDI');say('<b>SONUÇ:</b> Süre sona erdi. Yeni tur için mod seç.')}}}
 requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script>
