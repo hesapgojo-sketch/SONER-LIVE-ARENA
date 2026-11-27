@@ -77,5 +77,5 @@ function nextRound(){qi=(qi+1)%questions.length;found={};likes=0;likeRewards={hi
 $("sendDemo").onclick=()=>{const u=$("demoName").value.trim().replace(/^@/,"")||"misafir";const a=$("demoAnswer").value.trim();if(a){submitAnswer(u,a);$("demoAnswer").value="";}};
 $("demoAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendDemo").click()});
 $("demoLike").onclick=()=>addLikes(100);$("reveal").onclick=endRound;$("nextRound").onclick=nextRound;$("reset").onclick=()=>{found={};scores={};active=true;seconds=45;$("timer").textContent="00:45";renderSlots();renderRanks();renderLikes();startTimer();};
-renderSlots();renderRanks();startTimer();
+renderSlots();renderRanks();renderLikes();startTimer();
 </script></body></html>
