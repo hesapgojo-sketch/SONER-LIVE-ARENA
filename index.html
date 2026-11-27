@@ -4,29 +4,30 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>SONER LIVE ARENA</title>
 <style>
-:root{--bg:#080d1b;--panel:rgba(12,20,40,.88);--cyan:#39e6ff;--pink:#ff4b9a;--gold:#ffd166;--muted:#9fb0d0}
+:root{--bg:#050914;--panel:rgba(8,15,31,.88);--cyan:#56e7ff;--pink:#ff579f;--gold:#ffd782;--muted:#a9bad5}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Inter,system-ui,Arial;color:#fff}
-#game{position:fixed;inset:0}canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+#game{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 48%,#142947 0%,#070d1b 58%,#03060d 100%)}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:linear-gradient(180deg,#020611a8 0%,transparent 24%,transparent 70%,#020611aa 100%)}
 .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.brand,.pill,.panel{background:var(--panel);border:1px solid rgba(92,214,255,.25);backdrop-filter:blur(12px);box-shadow:0 8px 30px #0007;border-radius:14px}
-.brand{padding:9px 12px;font-weight:900;letter-spacing:1.4px;font-size:13px}.brand span{color:var(--cyan)}
-.pill{padding:8px 11px;font-size:12px;color:var(--muted)}
+.brand,.pill,.panel{background:linear-gradient(145deg,rgba(14,27,50,.94),rgba(5,12,26,.9));border:1px solid rgba(92,214,255,.3);backdrop-filter:blur(16px);box-shadow:0 12px 35px #0008,inset 0 1px #ffffff0b;border-radius:16px}
+.brand{padding:11px 14px;font-weight:950;letter-spacing:1.8px;font-size:13px}.brand span{color:var(--cyan)}
+.pill{padding:10px 13px;font-size:11px;color:#d1def2;letter-spacing:.8px}
 .center{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
-.panel{pointer-events:auto;padding:10px}
-#modebar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-button{border:1px solid rgba(90,210,255,.28);background:#172744;color:#fff;border-radius:10px;padding:9px 10px;font-weight:700;font-size:11px}
-button.active{background:linear-gradient(135deg,#087f9e,#533b9b);border-color:var(--cyan);box-shadow:0 0 18px #39e6ff55}
-#bottom{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
-#feed{max-height:118px;overflow:hidden;font-size:11px;line-height:1.55;color:#dce8ff}
+.panel{pointer-events:auto;padding:11px}
+#modebar{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:10px auto 0}
+button{border:1px solid rgba(111,180,220,.25);background:linear-gradient(145deg,#182a47,#0b172d);color:#edf7ff;border-radius:12px;padding:11px 12px;font-weight:800;font-size:11px;letter-spacing:.25px;box-shadow:0 5px 14px #0005;transition:transform .15s,border-color .15s}
+button:active{transform:scale(.96)}
+button.active{background:linear-gradient(135deg,#087f9e,#5140a5);border-color:var(--cyan);box-shadow:0 0 22px #39e6ff55,inset 0 1px #ffffff55}
+#bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+#feed{max-height:104px;overflow:hidden;font-size:11px;line-height:1.65;color:#dce8ff}
 #feed b{color:var(--cyan)}
-#actions{display:grid;grid-template-columns:repeat(2, minmax(70px,1fr));gap:6px}
-#actions button{min-height:40px}
-#scoreline{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}
-#scoreline strong{color:var(--gold)}
-#leader{font-size:11px;color:#dce8ff;line-height:1.6}
+#actions{display:grid;grid-template-columns:repeat(2,minmax(66px,1fr));gap:7px}
+#actions button{min-height:43px;padding:9px 8px}
+#scoreline{display:flex;justify-content:space-between;gap:20px;font-size:12px;margin-bottom:8px;font-weight:800}
+#scoreline strong{color:var(--gold);font-size:15px}
+#leader{font-size:11px;color:#dce8ff;line-height:1.8}
 #leader b{color:var(--gold)}
-#toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#071426eF;border:1px solid var(--cyan);border-radius:14px;padding:13px 18px;font-weight:900;letter-spacing:1px;display:none;text-align:center;box-shadow:0 0 35px #39e6ff66}
+#toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#071426ef;border:1px solid var(--cyan);border-radius:16px;padding:15px 22px;font-weight:950;letter-spacing:1px;display:none;text-align:center;box-shadow:0 0 35px #39e6ff66;z-index:8}
 #join{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 20%,#193b63dd,#050a17f5 70%);display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}
 .joinbox{width:min(440px,100%);max-height:94vh;overflow:auto;background:linear-gradient(155deg,#14294af5,#091326f5);border:1px solid #39e6ff77;border-radius:24px;padding:20px;text-align:center;box-shadow:0 24px 90px #000b}
 .joinbox h1{font-size:25px;letter-spacing:2px;margin:0 0 5px}.joinbox h1 span{color:var(--cyan)}
@@ -80,7 +81,7 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #405577;backgr
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const mount=document.querySelector('#game');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x080d1b);scene.fog=new THREE.Fog(0x080d1b,18,55);
-const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.set(0,9,17);camera.lookAt(0,0,0);
+const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,100);camera.position.set(0,7.5,15.5);camera.lookAt(0,1.1,0);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;mount.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0x9fcaff,0x15152e,2));
 const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(5,12,8);key.castShadow=true;scene.add(key);
@@ -92,18 +93,30 @@ const ring=new THREE.Mesh(new THREE.TorusGeometry(8.5,.09,12,100),new THREE.Mesh
 for(let i=0;i<24;i++){let a=i/24*Math.PI*2;let p=new THREE.Mesh(new THREE.BoxGeometry(.16,.5,.16),mat(i%2?0x1c3b69:0x1a8ca5,.3));p.position.set(Math.cos(a)*8.8,.1,Math.sin(a)*8.8);p.rotation.y=-a;p.castShadow=true;scene.add(p)}
 const grid=new THREE.GridHelper(18,18,0x1a6b91,0x172846);grid.position.y=-.08;scene.add(grid);
 function makeDude(gender,color,x,z,scale=1){
- const g=new THREE.Group(),skin=mat(0xd9a17e),cloth=mat(color,.18),pants=mat(0x202b40,.12),hair=mat(gender==='female'?0x302018:0x241b17),shoe=mat(0x101522,.25);
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(gender==='female'?.30:.34,.66,6,12),cloth);torso.position.y=1.12;g.add(torso);
- const hips=new THREE.Mesh(new THREE.SphereGeometry(.29,18,14),pants);hips.scale.set(1,.72,.72);hips.position.y=.72;g.add(hips);
- const neck=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.22,12),skin);neck.position.y=1.62;g.add(neck);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.255,24,18),skin);head.scale.set(.88,1.12,.9);head.position.y=1.91;g.add(head);
- const eyeWhite=mat(0xf4eee4),pupil=mat(0x171a24);
- for(const ex of [-.09,.09]){const e=new THREE.Mesh(new THREE.SphereGeometry(.027,10,8),eyeWhite);e.position.set(ex,1.95,.218);g.add(e);const p=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),pupil);p.position.set(ex,1.95,.24);g.add(p)}
- const nose=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),skin);nose.position.set(0,1.88,.235);g.add(nose);
- const cap=new THREE.Mesh(new THREE.SphereGeometry(.265,20,14,0,Math.PI*2,0,Math.PI*.58),hair);cap.position.set(0,2.04,-.015);g.add(cap);
- if(gender==='female'){const back=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.48,4,10),hair);back.position.set(0,1.78,-.20);g.add(back);for(const s of [-1,1]){const lock=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.42,4,8),hair);lock.position.set(s*.22,1.78,-.02);g.add(lock)}}
- else {const fringe=new THREE.Mesh(new THREE.SphereGeometry(.14,12,8),hair);fringe.scale.set(1,.5,.8);fringe.position.set(0,2.12,.14);g.add(fringe)}
- for(const s of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.53,5,10),cloth);arm.position.set(s*.39,1.12,0);arm.rotation.z=s*-.12;g.add(arm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.095,12,10),skin);hand.position.set(s*.41,.79,.01);g.add(hand);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.125,.48,5,10),pants);leg.position.set(s*.15,.36,0);g.add(leg);const foot=new THREE.Mesh(new THREE.BoxGeometry(.22,.12,.34),shoe);foot.position.set(s*.15,.08,.08);g.add(foot)}
+ const g=new THREE.Group(),skin=mat(0xc98f70),cloth=mat(color,.24),pants=mat(0x17243a,.16),hair=mat(gender==='female'?0x24170f:0x191512),shoe=mat(0x080d17,.35),trim=mat(0xe4edf7,.55);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(gender==='female'?.29:.33,.62,8,16),cloth);torso.position.y=1.17;g.add(torso);
+ const chest=new THREE.Mesh(new THREE.SphereGeometry(.30,20,16),cloth);chest.scale.set(1,.72,.72);chest.position.set(0,1.28,.015);g.add(chest);
+ const hips=new THREE.Mesh(new THREE.SphereGeometry(.28,20,16),pants);hips.scale.set(1,.72,.78);hips.position.y=.73;g.add(hips);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,.2,16),skin);neck.position.y=1.62;g.add(neck);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.255,32,24),skin);head.scale.set(.88,1.12,.92);head.position.y=1.91;g.add(head);
+ const earGeo=new THREE.SphereGeometry(.055,12,10);for(const s of [-1,1]){const ear=new THREE.Mesh(earGeo,skin);ear.position.set(s*.235,1.9,0);g.add(ear)}
+ const eyeWhite=mat(0xf8f3e9),pupil=mat(0x171a24),brow=mat(0x38261d);
+ for(const ex of [-.09,.09]){const e=new THREE.Mesh(new THREE.SphereGeometry(.028,12,10),eyeWhite);e.position.set(ex,1.96,.219);g.add(e);const p=new THREE.Mesh(new THREE.SphereGeometry(.014,10,8),pupil);p.position.set(ex,1.96,.242);g.add(p);const br=new THREE.Mesh(new THREE.BoxGeometry(.085,.018,.025),brow);br.position.set(ex,2.015,.22);g.add(br)}
+ const nose=new THREE.Mesh(new THREE.SphereGeometry(.04,12,10),skin);nose.scale.set(.7,1.15,.85);nose.position.set(0,1.88,.245);g.add(nose);
+ const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.267,24,18,0,Math.PI*2,0,Math.PI*.62),hair);hairCap.scale.set(1.03,1.05,1.02);hairCap.position.set(0,2.045,-.015);g.add(hairCap);
+ if(gender==='female'){const back=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.52,6,12),hair);back.position.set(0,1.77,-.20);g.add(back);for(const s of [-1,1]){const lock=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.43,6,12),hair);lock.position.set(s*.22,1.78,-.015);g.add(lock)}}
+ else {const fringe=new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),hair);fringe.scale.set(1,.52,.85);fringe.position.set(0,2.12,.14);g.add(fringe)}
+ for(const s of [-1,1]){
+  const shoulder=new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),cloth);shoulder.position.set(s*.34,1.38,0);g.add(shoulder);
+  const upperArm=new THREE.Mesh(new THREE.CapsuleGeometry(.095,.30,6,12),cloth);upperArm.position.set(s*.40,1.14,0);upperArm.rotation.z=s*-.12;g.add(upperArm);
+  const forearm=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.25,6,12),cloth);forearm.position.set(s*.42,.91,.015);forearm.rotation.z=s*.08;g.add(forearm);
+  const hand=new THREE.Mesh(new THREE.SphereGeometry(.075,14,12),skin);hand.position.set(s*.43,.75,.025);g.add(hand);
+  const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.32,6,12),pants);thigh.position.set(s*.15,.49,0);g.add(thigh);
+  const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.085,.30,6,12),pants);shin.position.set(s*.15,.22,.015);g.add(shin);
+  const foot=new THREE.Mesh(new THREE.BoxGeometry(.22,.11,.34),shoe);foot.position.set(s*.15,.055,.09);g.add(foot);
+ }
+ const belt=new THREE.Mesh(new THREE.TorusGeometry(.255,.022,8,28),trim);belt.rotation.x=Math.PI/2;belt.position.y=.77;g.add(belt);
+ const badge=new THREE.Mesh(new THREE.BoxGeometry(.16,.18,.025),trim);badge.position.set(0,1.18,.305);g.add(badge);
  g.position.set(x,0,z);g.scale.setScalar(scale);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(g);return g
 }
 let selectedGender='male';
@@ -139,7 +152,7 @@ let last=0;function animate(t){requestAnimationFrame(animate);let dt=Math.min(.0
  rivals.forEach((r,i)=>{let a=t*.00035+i/7*Math.PI*2;r.position.x=Math.cos(a)*4;r.position.z=Math.sin(a)*4;r.rotation.y=-a});
  obstacles.forEach((o,i)=>{o.rotation.y+=dt*.18*(i%2?1:-1)});
  boss.rotation.y+=dt*.25;boss.position.y=mode==='boss'?Math.sin(t*.001)*.25:0;
- camera.position.x=Math.sin(t*.00015)*.7;camera.lookAt(0,0,0);renderer.render(scene,camera);
+ camera.position.x=Math.sin(t*.00015)*.7;camera.lookAt(0,1.05,0);renderer.render(scene,camera);
  if(active&&t%1000<18){time=Math.max(0,time-1);updateScore();if(time===0){active=false;round++;toast('MAÇ TAMAMLANDI');say('<b>SONUÇ:</b> Maç sona erdi. Yeni tur için mod seç.')}}}
 requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
