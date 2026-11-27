@@ -24,7 +24,7 @@ function corsOrigin(req) {
 }
 function json(req, res, status, body) {
   const allowed = corsOrigin(req);
-  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
   if (allowed) { headers["Access-Control-Allow-Origin"] = allowed; headers["Vary"] = "Origin"; }
   res.writeHead(status, headers);
   res.end(JSON.stringify(body));
@@ -36,7 +36,7 @@ const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || "";
   if (origin && !corsOrigin(req)) return json(req, res, 403, { error: "Origin not allowed" });
   if (req.method === "OPTIONS") return json(req, res, 204, {});
-  if (req.url === "/health" && req.method === "GET") return json(res, 200, { ok: true, connected: !!connection, username: connectedUser });
+  if (req.url === "/health" && req.method === "GET") return json(req, res, 200, { ok: true, connected: !!connection, username: connectedUser });
   if (req.url === "/events" && req.method === "GET") {
     res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", "Connection": "keep-alive", "Access-Control-Allow-Origin": corsOrigin(req) || "null", "Vary": "Origin" });
     res.write(": connected\n\n");
@@ -49,9 +49,9 @@ const server = http.createServer(async (req, res) => {
     let raw = "";
     for await (const chunk of req) raw += chunk;
     let body;
-    try { body = JSON.parse(raw); } catch { return json(res, 400, { error: "Invalid JSON" }); }
+    try { body = JSON.parse(raw); } catch { return json(req, res, 400, { error: "Invalid JSON" }); }
     const username = String(body.username || "").trim().replace(/^@/, "");
-    if (!/^[a-zA-Z0-9._]{2,30}$/.test(username)) return json(res, 400, { error: "TikTok kullanıcı adı geçersiz." });
+    if (!/^[a-zA-Z0-9._]{2,30}$/.test(username)) return json(req, res, 400, { error: "TikTok kullanıcı adı geçersiz." });
     try {
       if (connection) { try { await connection.disconnect(); } catch {} }
       connection = new TikTokLiveConnection(username, { enableExtendedGiftInfo: true });
@@ -79,13 +79,13 @@ const server = http.createServer(async (req, res) => {
       });
       await connection.connect();
       broadcast({ type: "status", connected: true, username });
-      return json(res, 200, { ok: true, username });
+      return json(req, res, 200, { ok: true, username });
     } catch (error) {
       connection = null;
       broadcast({ type: "status", connected: false, username, reason: String(error?.message || error) });
-      return json(res, 502, { error: String(error?.message || error) });
+      return json(req, res, 502, { error: String(error?.message || error) });
     }
   }
-  return json(res, 404, { error: "Not found" });
+  return json(req, res, 404, { error: "Not found" });
 });
 server.listen(PORT, "127.0.0.1", () => console.log(`BİLGİ TAHTI hazır: http://127.0.0.1:${PORT}`));
