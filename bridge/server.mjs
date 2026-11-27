@@ -12,7 +12,7 @@ let connectedUser = "";
 const clients = new Set();
 
 function send(res, event) {
-  res.write(`data: ${JSON.stringify(event)}\\n\\n`);
+  res.write(`data: ${JSON.stringify(event)}\n\n`);
 }
 function broadcast(event) {
   for (const res of clients) send(res, event);
@@ -23,12 +23,12 @@ function json(res, status, body) {
 }
 const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && (req.url === "/" || req.url === "/index.html")) {\n    try { const html = await readFile(resolve(ROOT, "index.html")); res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }); return res.end(html); } catch { return json(res, 500, { error: "index.html bulunamadı" }); }\n  }\n  const origin = req.headers.origin || "";
-  if (origin && origin !== ALLOWED_ORIGIN) return json(res, 403, { error: "Origin not allowed" });
+  if (origin && origin !== ALLOWED_ORIGIN && origin !== `http://127.0.0.1:${PORT}`) return json(res, 403, { error: "Origin not allowed" });
   if (req.method === "OPTIONS") return json(res, 204, {});
   if (req.url === "/health" && req.method === "GET") return json(res, 200, { ok: true, connected: !!connection, username: connectedUser });
   if (req.url === "/events" && req.method === "GET") {
     res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", "Connection": "keep-alive", "Access-Control-Allow-Origin": ALLOWED_ORIGIN });
-    res.write(": connected\\n\\n");
+    res.write(": connected\n\n");
     clients.add(res);
     req.on("close", () => clients.delete(res));
     send(res, { type: "status", connected: !!connection, username: connectedUser });
