@@ -1,141 +1,74 @@
 <!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#070b18"><title>SONER LIVE ARENA</title>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10051f"><title>BİLGİ TAHTI · Canlı Kelime Avı</title>
 <style>
-:root{color-scheme:dark;--bg:#070b18;--panel:#101a30;--line:#294466;--cyan:#42e7ff;--gold:#ffd36a;--red:#ff5576;--green:#55e6a5}
-*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:#f5f7ff;font-family:system-ui,Arial}body{overflow-x:hidden}button,input{font:inherit}button{border:1px solid #3b557b;border-radius:12px;padding:11px 9px;color:#fff;background:linear-gradient(145deg,#1b3154,#101a30);font-weight:800;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.98);filter:brightness(1.25)}button:disabled{opacity:.4}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 12px calc(18px + env(safe-area-inset-bottom))}.header{display:flex;align-items:center;justify-content:space-between;padding:12px 2px}.logo{font-size:13px;font-weight:1000;letter-spacing:1px}.logo span{color:var(--cyan)}.status{font-size:10px;color:#a9bddc;border:1px solid var(--line);border-radius:20px;padding:7px 10px}.arena{position:relative;height:min(46vh,370px);min-height:260px;border:1px solid #315276;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#39245f 0,#16203d 42%,#070d1d 100%);box-shadow:0 18px 50px #0008}.arena:before{content:"";position:absolute;left:-15%;right:-15%;bottom:-22%;height:48%;border:2px solid #36dfff99;border-radius:50%;box-shadow:0 0 35px #23dfff55,inset 0 0 30px #23dfff22}.arena:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#040817aa);pointer-events:none}.dragon{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:clamp(90px,22vw,160px);filter:drop-shadow(0 0 24px #a34dff);animation:float 3s ease-in-out infinite;z-index:1}.bossname{position:absolute;top:14px;left:0;right:0;text-align:center;font-weight:900;font-size:12px;letter-spacing:1px;z-index:2}.arenaCaption{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#c8d9f5;font-size:11px;z-index:2}.flash{position:absolute;inset:0;background:#ff355533;opacity:0;pointer-events:none;z-index:3}.flash.on{animation:flash .35s}@keyframes flash{0%{opacity:1}100%{opacity:0}}@keyframes float{50%{transform:translate(-50%,-56%) scale(1.04)}}.panel{background:#0d172beF;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;box-shadow:0 10px 25px #0004}.barHead{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:900}.bar{height:11px;border-radius:20px;background:#030817;overflow:hidden;margin-top:7px}.fill{height:100%;width:100%;transition:width .2s}.bossfill{background:linear-gradient(90deg,#ff426f,#ff9a59)}.energyfill{background:linear-gradient(90deg,#1bd8ff,#a66bff)}.shieldfill{background:linear-gradient(90deg,#4ee5ff,#6f8dff)}.mini{font-size:10px;color:#a9bddc}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}.metric{background:#101f38;border-radius:11px;padding:9px;text-align:center}.metric b{display:block;font-size:17px}.metric span{font-size:9px;color:#a9bddc}.sectionTitle{font-size:12px;font-weight:950;letter-spacing:.5px;margin-bottom:9px}.feed{height:115px;overflow:auto;font-size:11px;line-height:1.55;color:#c7d8f2}.feed div{padding:2px 0;border-bottom:1px solid #ffffff0b}.feed strong{color:var(--cyan)}.rankrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff12;font-size:11px}.rankrow:last-child{border:0}.ranknum{width:22px;color:var(--gold);font-weight:1000}.rankname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tag{font-size:9px;padding:4px 7px;border-radius:20px;background:#283a5a;color:#d9e8ff}.vip{background:#493819;color:#ffe29a}.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.controls button{min-height:46px}.primary{background:linear-gradient(100deg,#087f9d,#6845b6);border:0}.gift{background:linear-gradient(100deg,#6e4215,#a65d27);border:0}.danger{background:linear-gradient(100deg,#7c233b,#a33252);border:0}.note{font-size:10px;line-height:1.5;color:#93a9ca}.modal{position:fixed;inset:0;z-index:10;background:#030714ed;display:flex;align-items:center;justify-content:center;padding:16px}.card{width:min(430px,100%);background:linear-gradient(155deg,#172c4b,#091426);border:1px solid #3f8ba4;border-radius:22px;padding:20px;box-shadow:0 20px 80px #000c}.card h1{font-size:22px;margin:0}.card h1 span{color:var(--cyan)}label{display:block;font-size:11px;font-weight:900;margin:13px 0 6px}input{width:100%;padding:13px;border-radius:11px;border:1px solid #3b557b;background:#061126;color:white}.gender{display:grid;grid-template-columns:1fr 1fr;gap:8px}.selected{border-color:var(--cyan);background:#12405a}.toast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:20;background:#101d36;border:1px solid var(--cyan);border-radius:30px;padding:12px 18px;font-weight:900;font-size:12px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap}.toast.show{opacity:1}.demoBadge{display:inline-block;background:#51351b;color:#ffe2a2;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:900}.smallbtn{font-size:10px;padding:8px}.rowbetween{display:flex;align-items:center;justify-content:space-between;gap:8px}.hidden{display:none!important}
-
-/* CINEMATIC BOSS ART INTEGRATION */
-.arena{background-image:linear-gradient(180deg,#06071333 0%,#06071300 38%,#06071399 100%),url("./assets/void-dragon.svg");background-size:cover;background-position:center 42%;background-repeat:no-repeat;min-height:430px}
-.arena:before{z-index:1;pointer-events:none}
-.arena:after{z-index:2}
-.dragon{display:none!important}
-.bossname{z-index:4}
-.arenaCaption{z-index:4}
-/* CUSTOM VECTOR DRAGON + BATTLE FLOW */
-.dragon{width:min(82vw,360px);height:min(82vw,360px);top:46%;font-size:0}
-#restartBtn{border:1px solid #9b6bff;background:linear-gradient(100deg,#38207d,#812cc0);box-shadow:0 0 18px #8c48ff66}
-/* CINEMATIC VERTICAL ARENA REDESIGN */
-:root{--bg:#050611;--panel:#0c1021;--line:#5b3c91;--cyan:#6be8ff;--gold:#ffc66e;--red:#ff4b58}
-html,body{background:#050611}
-body{background:radial-gradient(ellipse at 50% 5%,#27134a 0,transparent 36%),linear-gradient(180deg,#070816,#03040b 70%)}
-.app{max-width:480px;padding:env(safe-area-inset-top) 9px calc(20px + env(safe-area-inset-bottom))}
-.header{padding:13px 5px}.logo{font-size:16px;letter-spacing:1.5px;text-shadow:0 0 16px #8d53ff}.logo span{color:#d2a7ff}.status{border-color:#7650b4;background:#130e27;color:#f1d7ff}
-.arena{height:min(61vh,610px);min-height:390px;border:1px solid #8a5ad1;border-radius:15px;background:radial-gradient(ellipse at 50% 38%,#6330a0 0,#24143f 30%,#0b1024 62%,#050611 100%);box-shadow:inset 0 0 70px #000b,0 0 28px #6e38c955}
-.arena:before{bottom:-17%;height:48%;border-color:#b27cff99;box-shadow:0 0 55px #9d4dff88,inset 0 0 45px #9d4dff33}
-.arena:after{background:linear-gradient(180deg,#03040b22 0%,transparent 45%,#03040bee 100%)}
-.bossname{top:17px;font-size:13px;letter-spacing:1.8px;color:#ffe7ff;text-shadow:0 2px 10px #000,0 0 15px #b76bff}
-.dragon{top:46%;font-size:clamp(130px,38vw,205px);filter:drop-shadow(0 0 18px #b35cff) drop-shadow(0 0 45px #7a28ff);text-shadow:0 0 22px #a54bff}
-.arenaCaption{bottom:20px;font-weight:900;letter-spacing:1.2px;text-shadow:0 2px 9px #000}
-.panel{background:linear-gradient(155deg,#15152bF2,#080c1bF5);border:1px solid #48356f;border-radius:13px;padding:12px;margin-top:9px;box-shadow:0 8px 25px #0008,inset 0 1px #ffffff0a}
-.bar{background:#03040b;border:1px solid #25203b}.bossfill{background:linear-gradient(90deg,#9b2dff,#ff3d63,#ffb15e);box-shadow:0 0 12px #ff426a88}
-.energyfill{background:linear-gradient(90deg,#743dff,#39dfff);box-shadow:0 0 10px #7b4cff88}.shieldfill{background:linear-gradient(90deg,#3adfff,#a77cff)}
-.metric{background:linear-gradient(145deg,#1a1935,#0b1021);border:1px solid #2b2645}.metric b{color:#f6e8ff}
-.sectionTitle{letter-spacing:1px;color:#f2e5ff}
-button{border-color:#62468d;background:linear-gradient(145deg,#282044,#11152a);border-radius:10px;box-shadow:0 3px 12px #0008}
-.primary{background:linear-gradient(100deg,#4b22c7,#9b35e8);box-shadow:0 0 18px #853cff55}
-.gift{background:linear-gradient(100deg,#713b17,#b66a2b);border-color:#d28a45}
-.danger{background:linear-gradient(100deg,#721d37,#bb304f)}
-.tag{background:#241a3c;color:#e8d5ff;border:1px solid #4b3671}.vip{background:#493819;color:#ffe29a}
-.card{background:radial-gradient(ellipse at 50% 0,#42226b,#101226 60%);border-color:#9a64e8}
-input{background:#080b1b;border-color:#60448a}
-@media(max-width:380px){.arena{min-height:350px}.dragon{font-size:130px}.metric b{font-size:15px}}
-/* REAL-TIME THREE.JS 3D BOSS VIEW */
-.arena{isolation:isolate;background:#080718!important}
-.arena:before{z-index:1;pointer-events:none}
-.arena:after{z-index:3;pointer-events:none}
-#arena3d{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block}
-#arena3d canvas{display:block;width:100%;height:100%;touch-action:pan-y}
-.dragon{display:none!important}
-</style>
-</head>
-<body>
-<div class="app">
-<header class="header"><div class="logo">SONER <span>LIVE ARENA</span></div><div class="status" id="roundStatus">HAZIRLIK · DEMO</div></header>
-<div class="arena"><div id="arena3d" aria-label="Etkileşimli 3D ejderha arenası"></div><div class="bossname" id="bossName">VOID DRAGON · AŞAMA 1</div><div class="dragon" id="dragon" aria-label="Void Dragon"><img src="./assets/void-dragon.svg" alt="Void Dragon" /></div><div class="arenaCaption" id="arenaCaption">TOPLULUK BOSS SAVAŞI</div><div class="flash" id="flash"></div></div>
-<section class="panel">
-<div class="barHead"><span>🐉 BOSS CANI</span><span id="bossHpText">100%</span></div><div class="bar"><div class="fill bossfill" id="bossHp"></div></div>
-<div class="metrics"><div class="metric"><b id="playerCount">0</b><span>SAVAŞÇI</span></div><div class="metric"><b id="timer">90</b><span>SANİYE</span></div><div class="metric"><b id="bossMood">NORMAL</b><span>BOSS MODU</span></div></div>
-</section>
-<section class="panel">
-<div class="barHead"><span>❤️ TAKIM CAN YENİLEME</span><span id="healText">0 / 100</span></div><div class="bar"><div class="fill energyfill" id="healBar"></div></div>
-<div class="barHead" style="margin-top:12px"><span>⚡ ORTAK ENERJİ</span><span id="energyText">0 / 100</span></div><div class="bar"><div class="fill energyfill" id="energyBar"></div></div>
-<div class="barHead" style="margin-top:12px"><span>🛡️ TAKIM KALKANI</span><span id="shieldText">HAZIR</span></div><div class="bar"><div class="fill shieldfill" id="shieldBar"></div></div>
-<div class="note" style="margin-top:8px">Beğeni canı yeniler. Takım kalkanı yalnızca enerji eşiği dolduğunda açılabilir; 5 saniye sürer ve ardından 60 saniye bekler.</div>
-</section>
-<div class="grid2">
-<section class="panel"><div class="sectionTitle">👤 SENİN SAVAŞÇIN</div><div class="barHead"><span id="myName">Misafir</span><span id="myVip" class="tag">ÜCRETSİZ</span></div><div class="bar"><div class="fill bossfill" id="myHp"></div></div><div class="mini" id="myHpText">100 / 100 HP</div><div class="mini" id="mySkill">Temel savaşçı</div></section>
-<section class="panel"><div class="sectionTitle">🎁 VIP GÖSTERİ</div><div class="mini" id="vipScene">Hediye ile özel karakter, kişisel giriş ve global arena efekti açılır.</div><div class="mini" style="margin-top:7px">Gösteri: Kişisel + Global</div></section>
-</div>
-<section class="panel"><div class="rowbetween"><div class="sectionTitle">🏆 VIP ARENA SIRALAMASI</div><span class="tag">CANLI DEMO</span></div><div id="leaderboard"><div class="mini">Henüz savaşçı yok.</div></div></section>
-<section class="panel"><div class="sectionTitle">💬 CANLI OLAY AKIŞI</div><div class="feed" id="feed"><div><strong>SİSTEM:</strong> Arena hazır. Demo modunda test edebilirsin.</div></div></section>
-<section class="panel"><div class="sectionTitle">KONTROLLER · DEMO</div><div class="controls"><button class="primary" id="likeBtn">❤️ BEĞENİ GÖNDER</button><button id="attackBtn">⚔️ SALDIR</button><button class="gift" id="gift1">🌹 GÜL TESTİ</button><button class="gift" id="gift2">🦁 ASLAN TESTİ</button><button id="shieldBtn">🛡️ KALKAN TESTİ</button><button class="danger" id="bossBtn">🐉 BOSS SALDIRISI</button><button id="restartBtn" class="primary" style="grid-column:1/-1">🔄 YENİ SAVAŞ BAŞLAT</button></div><div class="note" style="margin-top:9px"><span class="demoBadge">DEMO</span> Bu düğmeler gerçek TikTok olayları değildir. Yayına bağlanmadan önce TikTok LIVE olaylarını güvenilir bir sunucu üzerinden almak gerekir.</div></section>
-</div>
-<div class="modal" id="entry"><div class="card"><h1>SONER <span>LIVE ARENA</span></h1><p class="note">Savaşçı adını belirle. Bu sayfa şu anda yerel test sürümüdür.</p><label for="nickname">OYUNCU / TIKTOK KULLANICI ADI</label><input id="nickname" maxlength="24" placeholder="Kullanıcı adını yaz"><label>KARAKTER</label><div class="gender"><button id="male" class="selected">ERKEK</button><button id="female">KADIN</button></div><button id="enter" class="primary" style="width:100%;margin-top:14px">DEMO ARENASINA GİR</button></div></div>
-<div class="toast" id="toast"></div>
+:root{--gold:#ffd477;--gold2:#fff0b0;--violet:#a855f7;--pink:#ff4bd8;--green:#4dff9a;--bg:#080411;--panel:#160c29}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#07030f;color:#fff;font-family:Inter,system-ui,Arial,sans-serif}body{background:radial-gradient(ellipse at 50% 5%,#502078 0,transparent 36%),radial-gradient(ellipse at 50% 65%,#281044 0,transparent 45%),#07030f;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer;color:#fff;border:1px solid #9d65e8;background:linear-gradient(135deg,#48206e,#180d2b);border-radius:12px;padding:10px 13px;font-weight:800;box-shadow:0 0 16px #a43fff30}button:active{transform:scale(.98)}
+.shell{max-width:600px;margin:auto;padding:env(safe-area-inset-top) 10px 24px}.top{display:flex;justify-content:space-between;align-items:center;padding:12px 3px;gap:8px}.brand{font-weight:1000;letter-spacing:1.4px;color:#ffe5a4;text-shadow:0 0 14px #ffae3d;font-size:19px}.live{border:1px solid #ff4568;background:#64152c;border-radius:30px;padding:6px 12px;font-weight:900;font-size:12px}.views{font-size:12px;color:#e7d4ff}
+.hero{position:relative;text-align:center;padding:14px 10px 18px;border:1px solid #a66aff;border-radius:22px;background:linear-gradient(160deg,#2b1247dd,#10091ff5 65%,#26113a);box-shadow:0 0 35px #a43fff50,inset 0 0 28px #d37cff18;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;filter:blur(45px);background:#9a38ff55;top:-80px}.hero:before{left:-70px}.hero:after{right:-70px;background:#ffb53c44}
+.crown{font-size:42px;line-height:1.05;filter:drop-shadow(0 0 10px #ffc65b)}
+h1{font-family:Georgia,serif;font-size:clamp(30px,8vw,46px);line-height:1;margin:5px 0;color:#ffe2a0;letter-spacing:1px;text-shadow:0 2px #8b4d14,0 0 20px #ffba45}
+.sub{font-size:12px;font-weight:900;letter-spacing:2px;color:#ead7ff}.mode{display:inline-block;margin-top:10px;padding:7px 20px;border:1px solid #d4a0ff;border-radius:30px;background:linear-gradient(90deg,#36115e,#6d2596,#36115e);font-weight:1000;letter-spacing:2px;box-shadow:0 0 20px #b44cff66}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}.stat{border:1px solid #7444a3;border-radius:12px;padding:8px 4px;background:#10091ecf;font-size:11px;color:#cbb7e8}.stat b{display:block;color:#ffe1a0;font-size:17px}
+.stage{position:relative;margin-top:12px;border:1px solid #b47cff;border-radius:20px;padding:14px 12px 16px;background:linear-gradient(180deg,#180d2cf5,#0d0718f7);box-shadow:0 0 26px #8b39db45,inset 0 0 24px #8b39db1f;overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 35px,#c78aff08 36px 37px),radial-gradient(ellipse at 50% 100%,#8a38db33,transparent 50%);pointer-events:none}
+.round{position:relative;display:flex;justify-content:center}.round span{border:1px solid var(--gold);border-radius:30px;padding:5px 18px;background:linear-gradient(90deg,#48200b,#281044);font-size:12px;font-weight:1000;color:#ffe6a4;box-shadow:0 0 14px #ffbf5b55}
+.question{position:relative;font-size:clamp(21px,5.6vw,30px);font-weight:950;text-align:center;line-height:1.2;margin:14px 0 12px;text-shadow:0 2px 12px #000}
+.hint{text-align:center;font-size:12px;color:#e2c9ff;margin-bottom:12px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;position:relative}
+.slot{min-height:54px;border:1px solid #a66bdf;border-radius:10px;background:linear-gradient(150deg,#29163d,#120a20);display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;color:#ffc45d;font-size:clamp(10px,2.7vw,13px);font-weight:1000;box-shadow:inset 0 0 14px #b65bff20}
+.slot.found{color:#fff;background:linear-gradient(145deg,#075c36,#0a291e);border:1px solid #50ff9b;box-shadow:0 0 18px #22ff8b80,inset 0 0 12px #5dffad44;animation:pop .45s ease}
+.slot small{display:block;font-size:9px;color:#c9ffe0;font-weight:700;margin-top:3px}
+@keyframes pop{0%{transform:scale(.72);filter:brightness(2)}100%{transform:scale(1)}}
+.timerrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 2px;position:relative}.timer{width:116px;height:116px;border-radius:50%;border:7px solid #a94fff;box-shadow:0 0 0 4px #5e2385,0 0 28px #bd5cff99,inset 0 0 20px #9d3cff66;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#291044,#090510 70%)}.timer label{font-size:10px;color:#ffe1a0;font-weight:900}.timer b{font-size:34px;line-height:1.2;color:#fff0b1;font-variant-numeric:tabular-nums}
+.timerbar{height:7px;background:#080510;border-radius:8px;overflow:hidden;margin-top:10px;border:1px solid #5b397a}.timerbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#a855f7,#ff4bd8,#ffc35b);transition:width .3s}
+.prompt{position:relative;text-align:center;margin-top:10px;color:#ead9ff;font-size:13px;font-weight:800}
+.midgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:9px;margin-top:11px}
+.panel{border:1px solid #8b56b5;border-radius:15px;background:linear-gradient(150deg,#211137,#0d0819);padding:10px;box-shadow:0 0 18px #8a39c733}
+.paneltitle{font-size:12px;font-weight:1000;color:#ffe0a0;margin-bottom:8px;letter-spacing:.5px}
+.comment{font-size:11px;padding:5px 0;border-bottom:1px solid #ffffff12;color:#e5d8f2}.comment b{color:#d7a4ff}
+.answerrow{display:flex;align-items:center;gap:7px;padding:6px 5px;border-radius:9px;background:#120a20;margin:5px 0;border:1px solid #3e2857;font-size:11px}.answerrow .word{font-weight:1000;color:#8cffb6;flex:1}.answerrow .user{color:#dfc7ff;max-width:80px;overflow:hidden;text-overflow:ellipsis}.answerrow .pts{color:#ffdc82;font-weight:900;white-space:nowrap}
+.locked{opacity:.75;color:#cdb8e3}
+.lower{display:grid;grid-template-columns:.85fr 1.25fr;gap:9px;margin-top:11px;align-items:stretch}
+.throne{border:1px solid #e4ac4f;border-radius:17px;padding:9px 7px;background:radial-gradient(ellipse at 50% 15%,#76421d,#26112d 58%,#10091c);text-align:center;box-shadow:0 0 22px #ffc45c55;display:flex;flex-direction:column;justify-content:center}
+.throneart{font-size:65px;filter:drop-shadow(0 0 12px #ffbd47);line-height:1}.avatar{width:58px;height:58px;border-radius:50%;border:3px solid #ffcf6b;margin:-4px auto 4px;background:linear-gradient(135deg,#593a7d,#160c25);display:grid;place-items:center;font-size:28px;box-shadow:0 0 16px #ffc45b88}
+.champ{font-family:Georgia,serif;font-weight:1000;color:#ffe1a0;font-size:13px}.champname{font-weight:1000;overflow-wrap:anywhere;margin-top:5px}.champpoints{font-size:12px;color:#ffe1a0}
+.leader{border:1px solid #9856ca;border-radius:15px;background:linear-gradient(150deg,#1d1030,#0d0718);padding:9px}
+.rank{display:flex;align-items:center;gap:6px;padding:6px 3px;border-bottom:1px solid #ffffff12;font-size:11px}.rank:last-child{border:0}.medal{font-size:16px}.rankname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rankpts{color:#ffdf8a;font-weight:900}
+.banner{margin-top:11px;text-align:center;border:1px solid #e7b85f;border-radius:13px;padding:12px 8px;background:linear-gradient(90deg,#321448,#5c2580,#321448);font-weight:1000;color:#ffe5a5;box-shadow:0 0 18px #ffb84b44;font-size:13px}
+.controls{margin-top:12px;border:1px dashed #9b67c9;border-radius:15px;padding:10px;background:#10091c}.controls summary{font-weight:900;color:#dcb9ff;cursor:pointer}.controls p{font-size:11px;color:#c8b5dc}.controlrow{display:flex;gap:6px;flex-wrap:wrap}.controlrow input{flex:1;min-width:110px;background:#080410;border:1px solid #69468c;border-radius:9px;color:white;padding:10px}.controlrow button{font-size:11px}.foot{text-align:center;color:#9f8aad;font-size:10px;margin:12px 0}
+@media(max-width:380px){.midgrid{grid-template-columns:1fr}.lower{grid-template-columns:.75fr 1.25fr}.slot{min-height:47px}.timer{width:100px;height:100px}.throneart{font-size:52px}}
+</style></head><body><main class="shell">
+<header class="top"><div><div class="brand">♛ BİLGİ TAHTI</div><div class="views">CANLI BİLGİ YARIŞMASI · KELİME AVI</div></div><div style="text-align:right"><span class="live">● CANLI DEMO</span><div class="views" id="viewCount">4.782 katılımcı</div></div></header>
+<section class="hero"><div class="crown">♛</div><h1>BİLGİ TAHTI</h1><div class="sub">CANLI BİLGİ YARIŞMASI</div><div class="mode">✦ KELİME AVI ✦</div><div class="stats"><div class="stat"><b id="roundStat">03 / 10</b>TUR</div><div class="stat"><b id="foundStat">1 / 5</b>BULUNAN KELİME</div><div class="stat"><b id="prizeStat">10.000</b>TOPLAM PUAN</div></div></section>
+<section class="stage"><div class="round"><span id="roundLabel">TUR 3 / 10</span></div><div class="question" id="question">Türkiye'deki 5 büyük şehri yaz!</div><div class="hint" id="hint">Cevabını sohbete normal kelime olarak yaz. Cevaplar süre bitene kadar gizlidir.</div><div class="slots" id="slots"></div><div class="timerrow"><div class="timer"><label>CEVAP SÜRESİ</label><b id="timer">00:45</b></div></div><div class="timerbar"><i id="timerFill"></i></div><div class="prompt" id="prompt">💬 Yorumlara cevabını yaz · Her doğru kelime yeni kutuyu açar</div></section>
+<div class="midgrid"><section class="panel"><div class="paneltitle">💬 CANLI SOHBET</div><div id="chat"><div class="comment"><b>@caner:</b> Ankara</div><div class="comment"><b>@elif:</b> İzmir</div><div class="comment"><b>@mert:</b> İstanbul</div><div class="comment"><b>@zeynep:</b> Bursa</div></div><div class="locked" style="font-size:10px;margin-top:6px">Cevaplar tur bitene kadar gizli</div></section><section class="panel"><div class="paneltitle">✦ BULUNAN DOĞRU KELİMELER</div><div id="foundList"><div class="answerrow"><span class="word">İSTANBUL ✓</span><span class="user">@kadir</span><span class="pts">+100</span></div></div><div id="hiddenList"><div class="answerrow locked"><span class="word">? GİZLİ KELİME</span><span class="user">Henüz bulunmadı</span></div><div class="answerrow locked"><span class="word">? GİZLİ KELİME</span><span class="user">Henüz bulunmadı</span></div><div class="answerrow locked"><span class="word">? GİZLİ KELİME</span><span class="user">Henüz bulunmadı</span></div><div class="answerrow locked"><span class="word">? GİZLİ KELİME</span><span class="user">Henüz bulunmadı</span></div></div></section></div>
+<div class="lower"><section class="throne"><div class="champ">GÜNÜN ŞAMPİYONU</div><div class="throneart">👑</div><div class="avatar" id="champAvatar">👤</div><div class="champname" id="champName">@kadir.yilmaz</div><div class="champpoints" id="champPoints">320 PUAN</div><div style="font-size:10px;color:#ffe4a0;margin-top:6px">BİLGİ TAHTI'NIN SAHİBİ</div></section><section class="leader"><div class="paneltitle">🏆 CANLI SIRALAMA</div><div id="leaderboard"></div></section></div>
+<div class="banner" id="bottomBanner">👑 KALAN KELİMELERİ BUL, TAHTA YÜKSEL!</div>
+<details class="controls"><summary>YAYINCI TEST PANELİ · DEMO</summary><p>Gerçek TikTok yayınına bağlı değildir. Tasarımı ve kelime bulma akışını denemek için örnek yorum gönder.</p><div class="controlrow"><input id="demoName" placeholder="TikTok kullanıcı adı" value="izleyici_01"><input id="demoAnswer" placeholder="Örn. Ankara"><button id="sendDemo">YORUM GÖNDER</button></div><div class="controlrow" style="margin-top:7px"><button id="reveal">SÜREYİ BİTİR / CEVAPLARI AÇ</button><button id="nextRound">SONRAKİ TUR</button><button id="reset">SIFIRLA</button></div></details>
+<div class="foot">BİLGİ TAHTI · KELİME AVI · CANLI YAYIN ARAYÜZÜ ÖNİZLEMESİ</div>
+</main>
 <script>
-(function(){
-"use strict";
 const $=id=>document.getElementById(id);
-const state={name:"Misafir",gender:"male",joined:false,boss:100,seconds:90,stage:1,players:{},heal:0,energy:0,shieldUntil:0,shieldCooldownUntil:0,shieldDuration:5000,cooldown:60000,events:new Set(),rage:false,ended:false,lastBossHit:0};
-const now=()=>Date.now();
-function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.remove("show"),1700)}
-function log(s){const d=document.createElement("div");d.textContent=s;$("feed").prepend(d);while($("feed").children.length>9)$("feed").lastChild.remove()}
-function player(name){name=String(name||"Misafir").replace(/[<>]/g,"").slice(0,24);if(!state.players[name])state.players[name]={name,hp:100,maxHp:100,vip:0,points:0,damage:0,heals:0,gender:"male",down:false};return state.players[name]}
-function tier(p){if(p.vip>=1000)return 4;if(p.vip>=300)return 3;if(p.vip>=80)return 2;if(p.vip>0)return 1;return 0}
-function tierName(t){return ["ÜCRETSİZ","GÜMÜŞ","EFSANEVİ","KRALİYET","ARENA TANRISI"][t]}
-function render(){
-const p=player(state.name),t=tier(p),count=Object.keys(state.players).length;
-$("bossHp").style.width=state.boss+"%";$("bossHpText").textContent=Math.ceil(state.boss)+"%";
-$("playerCount").textContent=count;$("timer").textContent=state.seconds;
-$("bossMood").textContent=state.boss<=10?"ÖFKE":state.boss<=25?"KIZGIN":state.boss<=50?"GÜÇLÜ":"NORMAL";
-$("healText").textContent=state.heal+" / 100";$("healBar").style.width=state.heal+"%";
-$("energyText").textContent=state.energy+" / 100";$("energyBar").style.width=state.energy+"%";
-const n=now(),active=n<state.shieldUntil,cd=n<state.shieldCooldownUntil;
-$("shieldText").textContent=active?"AKTİF":cd?Math.ceil((state.shieldCooldownUntil-n)/1000)+" sn":"HAZIR";
-$("shieldBar").style.width=active?((state.shieldUntil-n)/state.shieldDuration*100)+"%":cd?((state.shieldCooldownUntil-n)/state.cooldown*100)+"%":"0%";
-$("myName").textContent=p.name;$("myVip").textContent=tierName(t);$("myHp").style.width=(p.hp/p.maxHp*100)+"%";$("myHpText").textContent=Math.ceil(p.hp)+" / "+p.maxHp+" HP";
-$("mySkill").textContent=["Beğeniyle can yenileme","%10 hasar azaltma","3 sn kişisel kalkan","Büyük saldırıda savunma","Bir kritik saldırıdan kurtulma"][t];
-$("vipScene").textContent=t?("VIP "+tierName(t)+" · özel karakter ve kişisel + global gösteri"):"Hediye göndererek özel karakter ve gösteri seviyelerini aç.";
-$("dragon").textContent=state.stage===1?"🐉":state.stage===2?"🐲":state.stage===3?"🐉":"👹";
-$("bossName").textContent=["","VOID DRAGON · AŞAMA 1","FROST DRAGON · AŞAMA 2","SHADOW DRAGON · AŞAMA 3","ANCIENT DRAGON · AŞAMA 4"][state.stage]||"ANCIENT DRAGON";
-$("roundStatus").textContent=state.ended?"SAVAŞ BİTTİ": "HAZIR · DEMO";
-const board=Object.values(state.players).sort((a,b)=>b.points-a.points).slice(0,5);
-$("leaderboard").innerHTML=board.length?board.map((x,i)=>'<div class="rankrow"><span class="ranknum">'+(i+1)+'</span><span class="rankname"></span><span class="tag">'+tierName(tier(x))+'</span><b>'+x.points+'</b></div>').join(""):'<div class="mini">Henüz savaşçı yok.</div>';
-[...$("leaderboard").querySelectorAll(".rankname")].forEach((el,i)=>el.textContent=board[i].name);
-}
-function flash(){const f=$("flash");f.classList.remove("on");void f.offsetWidth;f.classList.add("on")}
-function healLike(name,count){const p=player(name);const amount=Math.max(1,Math.min(10,Math.floor(count||1)));let healed=0;for(let i=0;i<amount;i++){let target=Object.values(state.players).filter(x=>x.hp<x.maxHp&&!x.down).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];if(!target)break;let value=2;target.hp=Math.min(target.maxHp,target.hp+value);target.heals+=value;healed+=value}state.heal=Math.min(100,state.heal+amount*2);state.energy=Math.min(100,state.energy+amount);p.points+=amount;log(name+" beğeni gönderdi · takım +"+healed+" HP");render()}
-function damageBoss(n,name){if(state.ended)return;const p=player(name);p.damage+=n;p.points+=n;state.boss=Math.max(0,state.boss-n);window.dispatchEvent(new Event("soner:boss-hit"));flash();log(name+" boss'a "+n+" hasar verdi.");if(state.boss<=10&&!state.rage){state.rage=true;toast("BOSS ÖFKE MODUNA GİRDİ!");log("BOSS ÖFKE MODU: saldırılar güçlendi.")}if(state.boss===0){if(state.stage<4){state.stage++;window.dispatchEvent(new CustomEvent("soner:boss-stage",{detail:{stage:state.stage}}));state.boss=100;state.rage=false;state.seconds=90;log("BOSS YENİLDİ! Yeni aşama: "+state.stage+". Boss arenaya girdi.");toast("YENİ BOSS: AŞAMA "+state.stage)}else{state.ended=true;log("SON BOSS YENİLDİ! ARENA TAMAMLANDI.");toast("ARENA TAMAMLANDI!")}}render()}
-function bossAttack(){if(state.ended)return;const alive=Object.values(state.players).filter(p=>!p.down&&p.hp>0);if(!alive.length){toast("Savaşçı yok");return}const target=alive.sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];let hit=state.stage===1?18:state.stage===2?23:state.stage===3?28:35;if(state.boss<=10)hit*=1.5;const t=tier(target);if(t===1)hit*=.9;if(t===2)hit*=.85;if(t===3)hit*=.8;if(t===4)hit*=.7;if(now()<state.shieldUntil)hit*=.4;target.hp=Math.max(0,target.hp-hit);if(target.hp===0){target.down=true;log(target.name+" savaş dışı kaldı.");}else log("Boss "+target.name+" oyuncusuna saldırdı · -"+Math.round(hit)+" HP");flash();render()}
-function shield(){const n=now();if(n<state.shieldUntil){toast("Kalkan zaten aktif");return}if(n<state.shieldCooldownUntil){toast("Kalkan bekleme süresinde");return}if(state.energy<100){toast("Kalkan için 100 ortak enerji gerekli");return}state.energy=0;state.shieldUntil=n+5000;state.shieldCooldownUntil=n+state.cooldown+5000;log("TAKIM KALKANI 5 saniyeliğine açıldı!");toast("🛡️ TAKIM KALKANI!");render()}
-function gift(name,kind,eventId,diamondValue,repeatCount){const p=player(name);if(eventId){if(state.events.has(eventId))return;state.events.add(eventId);if(state.events.size>5000)state.events.delete(state.events.values().next().value)}const value=Math.max(0,Number(diamondValue)||0);const count=Math.max(1,Math.min(999,Number(repeatCount)||1));const total=value*count;const normalized=String(kind||"gift").toLowerCase();const label=normalized.includes("rose")||normalized.includes("gül")?"Gül":normalized.includes("lion")||normalized.includes("aslan")?"Aslan":normalized.includes("universe")||normalized.includes("evren")?"Universe":String(kind||"Hediye");const vipGain=value>0?Math.round(total*10):normalized==="rose"?10:normalized==="big"?100:1;const damage=Math.max(1,Math.round(vipGain*.08));const hpGain=Math.max(1,Math.round(vipGain*.12));p.vip+=vipGain;p.points+=vipGain;p.maxHp=Math.min(2000,100+Math.floor(p.vip/100)*10);p.hp=Math.min(p.maxHp,p.hp+hpGain);const oldTier=tier(p);const effect=label==="Aslan"?"🦁 ASLAN SALDIRISI":label==="Universe"?"🌌 EVRENSEL ARENA EFEKTİ":label==="Gül"?"🌹 PEMBE IŞIK":"✨ ÖZEL HEDİYE EFEKTİ";log(name+" "+label+" x"+count+" gönderdi · "+(value?total+" elmas değeri":"test hediyesi")+" · +"+vipGain+" VIP puanı");$("arenaCaption").textContent=name+" · "+effect;flash();damageBoss(damage,name);if(tier(p)>oldTier)toast("⬆️ VIP SEVİYE YÜKSELDİ: "+tierName(tier(p)));else toast(effect);render()}
-function join(name,gender){const p=player(name);p.gender=gender||"male";state.name=p.name;state.joined=true;log(p.name+" savaşa katıldı.");render()}
-$("male").onclick=()=>{state.gender="male";$("male").classList.add("selected");$("female").classList.remove("selected")};
-$("female").onclick=()=>{state.gender="female";$("female").classList.add("selected");$("male").classList.remove("selected")};
-$("enter").onclick=()=>{join($("nickname").value.trim()||"Misafir",state.gender);$("entry").classList.add("hidden")};
-$("nickname").onkeydown=e=>{if(e.key==="Enter")$("enter").click()};
-$("likeBtn").onclick=()=>healLike(state.name,1);
-$("attackBtn").onclick=()=>damageBoss(4,state.name);
-$("gift1").onclick=()=>gift(state.name,"rose","demo-rose-"+now());
-$("gift2").onclick=()=>gift(state.name,"lion","demo-lion-"+now(),29999,1);
-$("shieldBtn").onclick=shield;
-$("bossBtn").onclick=bossAttack;
-$("restartBtn").onclick=()=>{state.boss=100;state.seconds=90;state.stage=1;state.rage=false;state.ended=false;state.players=Object.fromEntries(Object.entries(state.players).map(([k,p])=>[k,{...p,hp:p.maxHp,down:false}]));$("arenaCaption").textContent="TOPLULUK BOSS SAVAŞI";log("Yeni savaş başladı · Void Dragon arenaya döndü.");toast("YENİ SAVAŞ BAŞLADI");render()};
-window.SONER_ARENA_EVENT=function(event){
-if(!event||typeof event!=="object")return;
-const id=String(event.event_id||"");const user=String(event.username||"TikTok izleyicisi");
-if(event.type==="like")healLike(user,Number(event.count)||1);
-if(event.type==="join"||event.type==="comment"&&/^\s*katıl\s*$/i.test(event.comment||""))join(user,event.gender);
-if(event.type==="comment"&&/^\s*saldır\s*$/i.test(event.comment||""))damageBoss(4,user);
-if(event.type==="gift")gift(user,event.gift_name||event.gift_type||"gift",id,event.diamond_count||event.diamond_value||event.gift_value_diamonds,event.repeat_count||event.count||1);
-};
-setInterval(()=>{if(state.ended)return;if(state.seconds>0)state.seconds--;if(state.seconds===0){bossAttack();state.seconds=90}render()},1000);
-setInterval(()=>{if(state.joined&&!state.ended&&now()-state.lastBossHit>8000){state.lastBossHit=now();bossAttack()}},8000);
-render();
-})();
-</script>
-<script type="module" src="./arena3d.js"></script>
-</body></html>
+const questions=[
+{q:"Türkiye'deki 5 büyük şehri yaz!",answers:["İstanbul","Ankara","İzmir","Bursa","Antalya"]},
+{q:"Güneş sistemindeki gezegenlerden 5 tanesini yaz!",answers:["Merkür","Venüs","Dünya","Mars","Jüpiter"]},
+{q:"Bir haftanın günlerinden 5 tanesini yaz!",answers:["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"]},
+{q:"Kırmızı renkte olan 5 meyve veya sebze yaz!",answers:["Çilek","Kiraz","Domates","Nar","Kırmızı elma"]},
+{q:"Türkiye'nin komşu ülkelerinden 5 tanesini yaz!",answers:["Yunanistan","Bulgaristan","Gürcistan","Ermenistan","İran","Irak","Suriye","Azerbaycan"]}
+];
+let qi=0,seconds=45,active=true,found={},scores={"kadir.yilmaz":320,"elif.07":280,"mertarslan":240,"sinem_34":200,"emre.ylmz":180},avatars={"kadir.yilmaz":"👑","elif.07":"👩🏻","mertarslan":"😎","sinem_34":"👩🏻","emre.ylmz":"👨🏻"},timerId;
+const norm=s=>String(s||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9 ]/g,"").trim().replace(/\s+/g," ");
+function renderSlots(){const q=questions[qi];$("slots").innerHTML=q.answers.slice(0,5).map((a,i)=>{const f=found[norm(a)];return '<div class="slot '+(f?'found':'')+'">'+(f?a.toLocaleUpperCase("tr-TR")+'<small>@'+f.user+'</small>':'<span>✦ ? ✦</span>')+'</div>'}).join("");$("foundStat").textContent=Object.keys(found).length+" / "+Math.min(5,q.answers.length);$("roundStat").textContent=String(qi+1).padStart(2,"0")+" / 10";$("roundLabel").textContent="TUR "+(qi+1)+" / 10";$("foundList").innerHTML=Object.values(found).map(f=>'<div class="answerrow"><span class="word">'+f.answer.toLocaleUpperCase("tr-TR")+' ✓</span><span class="user">@'+f.user+'</span><span class="pts">+'+f.points+'</span></div>').join("")||'<div class="locked">Henüz kelime bulunmadı</div>';$("hiddenList").innerHTML=q.answers.filter(a=>!found[norm(a)]).slice(0,5).map(()=>'<div class="answerrow locked"><span class="word">? GİZLİ KELİME</span><span class="user">Henüz bulunmadı</span></div>').join("");}
+function renderRanks(){const arr=Object.entries(scores).sort((a,b)=>b[1]-a[1]);$("leaderboard").innerHTML=arr.slice(0,5).map(([n,p],i)=>'<div class="rank"><span class="medal">'+(["🥇","🥈","🥉","4","5"][i])+'</span><span class="rankname">@'+n+'</span><span class="rankpts">'+p+' P</span></div>').join("");if(arr[0]){$("champName").textContent="@"+arr[0][0];$("champPoints").textContent=arr[0][1]+" PUAN";$("champAvatar").textContent=avatars[arr[0][0]]||"👤";}}
+function addChat(user,word){const el=document.createElement("div");el.className="comment";el.innerHTML='<b>@'+user.replace(/[<>&"]/g,"")+'</b>: '+word.replace(/[<>&"]/g,"");$("chat").prepend(el);while($("chat").children.length>5)$("chat").lastChild.remove();}
+function submitAnswer(user,word){if(!active)return;addChat(user,word);const answer=questions[qi].answers.find(a=>norm(a)===norm(word));if(!answer)return;const key=norm(answer);if(found[key])return;const points=Object.keys(found).length===0?100:Math.max(20,100-Object.keys(found).length*15);found[key]={answer,user,points};scores[user]=(scores[user]||0)+points;avatars[user]=avatars[user]||"👤";renderSlots();renderRanks();$("bottomBanner").textContent="✨ @"+user+" "+answer.toLocaleUpperCase("tr-TR")+" KELİMESİNİ BULDU! +"+points+" PUAN";if(Object.keys(found).length>=Math.min(5,questions[qi].answers.length)){endRound();}}
+function endRound(){active=false;clearInterval(timerId);$("hint").textContent="SÜRE DOLDU · BULUNAN KELİMELER VE KAZANANLAR AÇIKLANDI";$("bottomBanner").textContent="👑 TUR TAMAMLANDI · SONRAKİ TUR İÇİN HAZIR OL!";$("hiddenList").innerHTML=questions[qi].answers.filter(a=>!found[norm(a)]).map(a=>'<div class="answerrow"><span class="word">'+a.toLocaleUpperCase("tr-TR")+'</span><span class="user">Bulunamadı</span></div>').join("");}
+function startTimer(){clearInterval(timerId);timerId=setInterval(()=>{if(!active)return;seconds=Math.max(0,seconds-1);$("timer").textContent="00:"+String(seconds).padStart(2,"0");$("timerFill").style.width=(seconds/45*100)+"%";if(seconds===0)endRound();},1000);}
+function nextRound(){qi=(qi+1)%questions.length;found={};seconds=45;active=true;$("timer").textContent="00:45";$("timerFill").style.width="100%";$("hint").textContent="Cevabını sohbete normal kelime olarak yaz. Cevaplar süre bitene kadar gizlidir.";$("chat").innerHTML="";$("bottomBanner").textContent="👑 KALAN KELİMELERİ BUL, TAHTA YÜKSEL!";renderSlots();startTimer();}
+$("sendDemo").onclick=()=>{const u=$("demoName").value.trim().replace(/^@/,"")||"misafir";const a=$("demoAnswer").value.trim();if(a){submitAnswer(u,a);$("demoAnswer").value="";}};
+$("demoAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendDemo").click()});
+$("reveal").onclick=endRound;$("nextRound").onclick=nextRound;$("reset").onclick=()=>{found={};scores={};active=true;seconds=45;$("timer").textContent="00:45";renderSlots();renderRanks();startTimer();};
+renderSlots();renderRanks();startTimer();
+</script></body></html>
