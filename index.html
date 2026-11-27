@@ -80,7 +80,7 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #405577;backgr
 <div id="hud">
  <div class="top">
   <div class="brand">SONER <span>LIVE ARENA</span></div>
-  <div class="pill" id="round">MAÇ 01 · HAZIRLIK</div>
+  <div class="pill" id="round">BOSS SAVAŞI · HAZIRLIK</div>
  </div>
  <div>
   <div class="center"><div class="panel" style="min-width:190px">
@@ -94,11 +94,11 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #405577;backgr
    </div>
   </div></div>
   <div id="modebar" style="margin-top:8px;pointer-events:auto">
-   <button class="active" data-mode="race">🏁 PARKUR</button><button data-mode="teams">⚔️ TAKIM</button><button data-mode="tug">🪢 HALAT</button><button data-mode="survival">☄️ HAYATTA KAL</button><button data-mode="boss">🐉 BOSS</button>
+   <button data-mode="race">🏁 PARKUR</button><button data-mode="teams">⚔️ TAKIM</button><button data-mode="tug">🪢 HALAT</button><button data-mode="survival">☄️ HAYATTA KAL</button><button class="active" data-mode="boss">🐉 BOSS ARENA</button>
   </div>
  </div>
  <div id="bottom">
-  <div class="panel"><div id="feed"><b>SİSTEM:</b> Arena hazır. Test olaylarını kullanarak oyunu dene.</div></div>
+  <div class="panel"><div id="feed"><b>SİSTEM:</b> Boss Arena hazır. Beğeniyle takım enerjisini doldur, yorumla saldır, test hediyesiyle güçlü darbe indir.</div></div>
   <div class="panel" id="actions">
    <button id="comment">💬 YORUM / SALDIR</button><button id="like">❤️ BEĞENİ / ENERJİ</button><button id="gift">🎁 HEDİYE / GÜÇ</button><button id="joinbtn">➕ SAVAŞA KATIL</button>
   </div>
@@ -189,7 +189,7 @@ for(const s of [-1,1]){
 const bossAura=new THREE.Mesh(new THREE.TorusGeometry(2.25,.055,10,80),new THREE.MeshBasicMaterial({color:0xb14bff,transparent:true,opacity:.75}));bossAura.rotation.x=Math.PI/2;bossAura.position.y=.15;boss.add(bossAura);
 boss.visible=false;boss.position.set(0,0,-1.3);boss.scale.setScalar(1.05);scene.add(boss);
 let bossHit=0,teamEnergyValue=0;
-let mode='race',player='Misafir',blue=0,red=0,time=60,active=false,round=1,heroX=0,heroZ=3,progress=0,bossHP=100,players={};
+let mode='boss',player='Misafir',blue=0,red=0,time=60,active=false,round=1,heroX=0,heroZ=3,progress=0,bossHP=100,players={};
 const $=id=>document.getElementById(id);
 function say(msg){$('feed').innerHTML=msg+'<br>'+$('feed').innerHTML.split('<br>').slice(0,4).join('<br>')}
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1300)}
