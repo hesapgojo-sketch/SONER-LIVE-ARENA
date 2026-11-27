@@ -1,7 +1,11 @@
 import http from "node:http";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
 import { TikTokLiveConnection, WebcastEvent, ControlEvent } from "tiktok-live-connector";
 
 const PORT = Number(process.env.PORT || 8787);
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ALLOWED_ORIGIN = "https://hesapgojo-sketch.github.io";
 let connection = null;
 let connectedUser = "";
@@ -18,7 +22,7 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 const server = http.createServer(async (req, res) => {
-  const origin = req.headers.origin || "";
+  if (req.method === "GET" && (req.url === "/" || req.url === "/index.html")) {\n    try { const html = await readFile(resolve(ROOT, "index.html")); res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }); return res.end(html); } catch { return json(res, 500, { error: "index.html bulunamadı" }); }\n  }\n  const origin = req.headers.origin || "";
   if (origin && origin !== ALLOWED_ORIGIN) return json(res, 403, { error: "Origin not allowed" });
   if (req.method === "OPTIONS") return json(res, 204, {});
   if (req.url === "/health" && req.method === "GET") return json(res, 200, { ok: true, connected: !!connection, username: connectedUser });
@@ -73,4 +77,4 @@ const server = http.createServer(async (req, res) => {
   }
   return json(res, 404, { error: "Not found" });
 });
-server.listen(PORT, "127.0.0.1", () => console.log(`BİLGİ TAHTI bridge http://127.0.0.1:${PORT}`));
+server.listen(PORT, "127.0.0.1", () => console.log(`BİLGİ TAHTI hazır: http://127.0.0.1:${PORT}`));
