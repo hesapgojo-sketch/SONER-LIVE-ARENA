@@ -42,12 +42,19 @@ button{border-color:#62468d;background:linear-gradient(145deg,#282044,#11152a);b
 .card{background:radial-gradient(ellipse at 50% 0,#42226b,#101226 60%);border-color:#9a64e8}
 input{background:#080b1b;border-color:#60448a}
 @media(max-width:380px){.arena{min-height:350px}.dragon{font-size:130px}.metric b{font-size:15px}}
+/* REAL-TIME THREE.JS 3D BOSS VIEW */
+.arena{isolation:isolate;background:#080718!important}
+.arena:before{z-index:1;pointer-events:none}
+.arena:after{z-index:3;pointer-events:none}
+#arena3d{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block}
+#arena3d canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.dragon{display:none!important}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="header"><div class="logo">SONER <span>LIVE ARENA</span></div><div class="status" id="roundStatus">HAZIRLIK · DEMO</div></header>
-<div class="arena"><div class="bossname" id="bossName">VOID DRAGON · AŞAMA 1</div><div class="dragon" id="dragon" aria-label="Void Dragon"><img src="./assets/void-dragon.svg" alt="Void Dragon" /></div><div class="arenaCaption" id="arenaCaption">TOPLULUK BOSS SAVAŞI</div><div class="flash" id="flash"></div></div>
+<div class="arena"><div id="arena3d" aria-label="Etkileşimli 3D ejderha arenası"></div><div class="bossname" id="bossName">VOID DRAGON · AŞAMA 1</div><div class="dragon" id="dragon" aria-label="Void Dragon"><img src="./assets/void-dragon.svg" alt="Void Dragon" /></div><div class="arenaCaption" id="arenaCaption">TOPLULUK BOSS SAVAŞI</div><div class="flash" id="flash"></div></div>
 <section class="panel">
 <div class="barHead"><span>🐉 BOSS CANI</span><span id="bossHpText">100%</span></div><div class="bar"><div class="fill bossfill" id="bossHp"></div></div>
 <div class="metrics"><div class="metric"><b id="playerCount">0</b><span>SAVAŞÇI</span></div><div class="metric"><b id="timer">90</b><span>SANİYE</span></div><div class="metric"><b id="bossMood">NORMAL</b><span>BOSS MODU</span></div></div>
@@ -130,4 +137,5 @@ setInterval(()=>{if(state.joined&&!state.ended&&now()-state.lastBossHit>8000){st
 render();
 })();
 </script>
+<script type="module" src="./arena3d.js"></script>
 </body></html>
