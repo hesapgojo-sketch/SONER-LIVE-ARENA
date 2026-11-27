@@ -1,0 +1,76 @@
+import http from "node:http";
+import { TikTokLiveConnection, WebcastEvent, ControlEvent } from "tiktok-live-connector";
+
+const PORT = Number(process.env.PORT || 8787);
+const ALLOWED_ORIGIN = "https://hesapgojo-sketch.github.io";
+let connection = null;
+let connectedUser = "";
+const clients = new Set();
+
+function send(res, event) {
+  res.write(`data: ${JSON.stringify(event)}\\n\\n`);
+}
+function broadcast(event) {
+  for (const res of clients) send(res, event);
+}
+function json(res, status, body) {
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": ALLOWED_ORIGIN, "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Cache-Control": "no-store" });
+  res.end(JSON.stringify(body));
+}
+const server = http.createServer(async (req, res) => {
+  const origin = req.headers.origin || "";
+  if (origin && origin !== ALLOWED_ORIGIN) return json(res, 403, { error: "Origin not allowed" });
+  if (req.method === "OPTIONS") return json(res, 204, {});
+  if (req.url === "/health" && req.method === "GET") return json(res, 200, { ok: true, connected: !!connection, username: connectedUser });
+  if (req.url === "/events" && req.method === "GET") {
+    res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", "Connection": "keep-alive", "Access-Control-Allow-Origin": ALLOWED_ORIGIN });
+    res.write(": connected\\n\\n");
+    clients.add(res);
+    req.on("close", () => clients.delete(res));
+    send(res, { type: "status", connected: !!connection, username: connectedUser });
+    return;
+  }
+  if (req.url === "/connect" && req.method === "POST") {
+    let raw = "";
+    for await (const chunk of req) raw += chunk;
+    let body;
+    try { body = JSON.parse(raw); } catch { return json(res, 400, { error: "Invalid JSON" }); }
+    const username = String(body.username || "").trim().replace(/^@/, "");
+    if (!/^[a-zA-Z0-9._]{2,30}$/.test(username)) return json(res, 400, { error: "TikTok kullanıcı adı geçersiz." });
+    try {
+      if (connection) { try { await connection.disconnect(); } catch {} }
+      connection = new TikTokLiveConnection(username, { enableExtendedGiftInfo: true });
+      connectedUser = username;
+      connection.on(ControlEvent.CONNECTED, state => broadcast({ type: "status", connected: true, username, roomId: state.roomId }));
+      connection.on(ControlEvent.DISCONNECTED, info => broadcast({ type: "status", connected: false, username, reason: info?.reason || "" }));
+      connection.on(ControlEvent.ERROR, err => broadcast({ type: "error", message: String(err?.info || err?.exception || err) }));
+      connection.on(WebcastEvent.CHAT, data => {
+        const user = data.user?.uniqueId || data.user?.nickname || "izleyici";
+        const comment = String(data.comment || "").slice(0, 180);
+        if (comment) broadcast({ type: "chat", user, comment });
+      });
+      connection.on(WebcastEvent.LIKE, data => {
+        const count = Math.max(0, Number(data.likeCount) || 0);
+        if (count) broadcast({ type: "like", count });
+      });
+      connection.on(WebcastEvent.GIFT, data => {
+        if (data.giftDetails?.giftType === 1 && !data.repeatEnd) return;
+        const user = data.user?.uniqueId || data.user?.nickname || "izleyici";
+        const name = data.giftDetails?.giftName || "Hediye";
+        const unit = Number(data.giftDetails?.diamondCount) || 0;
+        const repeat = Math.max(1, Number(data.repeatCount) || 1);
+        const coins = unit * repeat;
+        if (coins > 0) broadcast({ type: "gift", user, name, coins });
+      });
+      await connection.connect();
+      broadcast({ type: "status", connected: true, username });
+      return json(res, 200, { ok: true, username });
+    } catch (error) {
+      connection = null;
+      broadcast({ type: "status", connected: false, username, reason: String(error?.message || error) });
+      return json(res, 502, { error: String(error?.message || error) });
+    }
+  }
+  return json(res, 404, { error: "Not found" });
+});
+server.listen(PORT, "127.0.0.1", () => console.log(`BİLGİ TAHTI bridge http://127.0.0.1:${PORT}`));
