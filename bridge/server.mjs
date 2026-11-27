@@ -34,8 +34,8 @@ const server = http.createServer(async (req, res) => {
     try { const html = await readFile(resolve(ROOT, "index.html")); res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }); return res.end(html); } catch { return json(req, res, 500, { error: "index.html bulunamadı" }); }
   }
   const origin = req.headers.origin || "";
-  if (origin && origin !== ALLOWED_ORIGIN && origin !== `http://127.0.0.1:${PORT}`) return json(res, 403, { error: "Origin not allowed" });
-  if (req.method === "OPTIONS") return json(res, 204, {});
+  if (origin && !corsOrigin(req)) return json(req, res, 403, { error: "Origin not allowed" });
+  if (req.method === "OPTIONS") return json(req, res, 204, {});
   if (req.url === "/health" && req.method === "GET") return json(res, 200, { ok: true, connected: !!connection, username: connectedUser });
   if (req.url === "/events" && req.method === "GET") {
     res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", "Connection": "keep-alive", "Access-Control-Allow-Origin": corsOrigin(req) || "null", "Vary": "Origin" });
