@@ -28,14 +28,26 @@ button.active{background:linear-gradient(135deg,#087f9e,#5140a5);border-color:va
 #leader{font-size:11px;color:#dce8ff;line-height:1.8}
 #leader b{color:var(--gold)}
 #toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#071426ef;border:1px solid var(--cyan);border-radius:16px;padding:15px 22px;font-weight:950;letter-spacing:1px;display:none;text-align:center;box-shadow:0 0 35px #39e6ff66;z-index:8}
-#fortuneModal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;background:#020611d9;backdrop-filter:blur(10px)}
-.fortuneCard{width:min(420px,100%);border:1px solid #d6a85d88;border-radius:24px;padding:22px;background:radial-gradient(circle at 50% 0%,#49305b,#10172e 58%,#080e1d);box-shadow:0 25px 90px #000c;text-align:center}
-.fortuneIcon{font-size:48px;filter:drop-shadow(0 0 16px #e7bd6c88)}
-.fortuneCard h2{margin:6px 0;color:#f4d69b;letter-spacing:1.4px}
-.fortuneCard p{color:#e7e0d2;line-height:1.7;font-size:14px}
+#fortuneModal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:#020611e8;backdrop-filter:blur(12px)}
+.fortuneCard{width:min(430px,100%);max-height:94vh;overflow:auto;border:1px solid #d6a85d88;border-radius:24px;padding:20px;background:radial-gradient(circle at 50% 0%,#49305b,#10172e 58%,#080e1d);box-shadow:0 25px 90px #000c;text-align:center}
+.fortuneIcon{font-size:32px;filter:drop-shadow(0 0 16px #e7bd6c88)}
+.fortuneCard h2{margin:5px 0;color:#f4d69b;letter-spacing:1.4px}
+.fortuneCard p{color:#e7e0d2;line-height:1.65;font-size:13px;margin:9px 0}
 .fortuneName{color:#68eaff;font-weight:900}
 .fortuneCard .small{color:#aab6ce}
-#fortuneOpen{grid-column:1/-1;background:linear-gradient(100deg,#59402c,#9b7139);border-color:#e7c17b;color:#fff4dc;font-size:12px}
+.cupStage{height:172px;display:flex;align-items:center;justify-content:center;position:relative;margin:6px 0 10px;perspective:600px}
+.saucer{position:absolute;bottom:18px;width:190px;height:34px;border-radius:50%;background:linear-gradient(180deg,#d7c7a6,#766247 55%,#342b2b);box-shadow:0 12px 18px #0008}
+.cup{position:relative;width:132px;height:112px;border-radius:12px 12px 48px 48px;background:linear-gradient(90deg,#f4ead5,#bda982 22%,#f9f0df 48%,#9d8767 100%);border:4px solid #e4d5b9;box-shadow:inset -10px -7px 15px #57442f66,0 10px 25px #0009;transform-origin:50% 85%;z-index:2}
+.cup:before{content:"";position:absolute;left:7px;right:7px;top:4px;height:18px;border-radius:50%;background:radial-gradient(ellipse,#211b20 0 53%,#604631 58%,#e6d6b6 72%);border:2px solid #c5b28f}
+.cup:after{content:"";position:absolute;right:-29px;top:24px;width:38px;height:48px;border:9px solid #d7c5a3;border-left:0;border-radius:0 24px 24px 0}
+.cup.swirl{animation:cupTurn 1.2s ease-in-out}
+@keyframes cupTurn{0%{transform:rotate(0) translateY(0)}35%{transform:rotate(-18deg) translateY(-7px)}70%{transform:rotate(12deg) translateY(-3px)}100%{transform:rotate(0) translateY(0)}}
+.cupMark{position:absolute;z-index:3;font-size:20px;filter:drop-shadow(0 0 5px #fff7);opacity:0;animation:markIn .5s ease forwards}
+@keyframes markIn{to{opacity:1;transform:translateY(0) scale(1)}}
+#fortuneSymbols{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:8px 0}
+.symbol{font-size:11px;color:#f4d69b;border:1px solid #b78c4c66;background:#3a2a3b;padding:6px 10px;border-radius:99px}
+.fortuneActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#fortuneAgain{background:linear-gradient(100deg,#59402c,#9b7139);border-color:#e7c17b;color:#fff4dc}
 #fortuneClose{width:100%;margin-top:8px;background:#1a2944}
 #join{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 20%,#193b63dd,#050a17f5 70%);display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}
 .joinbox{width:min(440px,100%);max-height:94vh;overflow:auto;background:linear-gradient(155deg,#14294af5,#091326f5);border:1px solid #39e6ff77;border-radius:24px;padding:20px;text-align:center;box-shadow:0 24px 90px #000b}
@@ -79,13 +91,15 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #405577;backgr
 <div id="toast"></div>
 <div id="fortuneModal">
  <div class="fortuneCard">
-  <div class="fortuneIcon">☕🔮</div>
-  <div class="small">SONER LIVE ARENA · EĞLENCE KÖŞESİ</div>
-  <h2>CANLI FALIN</h2>
-  <p><span class="fortuneName" id="fortuneUser">Misafir</span> için fincanın açılıyor...</p>
-  <p id="fortuneText">Güzel bir enerji seni bekliyor.</p>
-  <div class="small">Bu yorum eğlence amaçlı, rastgele oluşturulmuş bir fal metnidir; gerçek bir kehanet veya kesin gelecek bilgisi değildir.</div>
-  <button id="fortuneClose">KAPAT</button>
+  <div class="fortuneIcon">✦ ☕ ✦</div>
+  <div class="small">SONER LIVE ARENA · KAHVE FALI</div>
+  <h2>FİNCANIN AÇILIYOR</h2>
+  <p><span class="fortuneName" id="fortuneUser">Misafir</span> için fincan çevriliyor...</p>
+  <div class="cupStage"><div class="saucer"></div><div class="cup" id="fortuneCup"></div></div>
+  <div id="fortuneSymbols"></div>
+  <p id="fortuneText">Telve şekilleri beliriyor...</p>
+  <div class="small">Tamamen eğlence amaçlı, rastgele oluşturulmuş yorumdur; gerçek bir kehanet veya kesin gelecek bilgisi değildir.</div>
+  <div class="fortuneActions"><button id="fortuneAgain">↻ YENİ FAL</button><button id="fortuneClose">KAPAT</button></div>
  </div>
 </div>
 <div id="join"><div class="joinbox">
@@ -161,24 +175,31 @@ function act(type,name=player){if(!active)reset();addPlayer(name);const p=player
  if(mode==='teams'||mode==='tug')red=Math.max(red,Math.floor(Math.random()*blue*.75));$('leadername').textContent=Object.entries(players).sort((a,b)=>b[1].score-a[1].score)[0]?.[0]||'Henüz yok';updateScore();
 }
 $('comment').onclick=()=>act('comment');$('like').onclick=()=>act('like');$('gift').onclick=()=>act('gift');$('joinbtn').onclick=()=>act('join');
-const fortuneTexts=[
- "Yakın zamanda beklemediğin bir haber alabilirsin. Acele karar verme; önüne gelen seçenekleri sakince değerlendir.",
- "Bir süredir ertelediğin bir konuşma gündeme gelebilir. Açık iletişim sana iyi gelebilir.",
- "Önünde yeni bir başlangıç teması var. Küçük bir adım, düşündüğünden daha büyük bir motivasyon sağlayabilir.",
- "Sosyal çevrenden biriyle keyifli bir buluşma veya güzel bir sohbet görünüyor. İnsanlara zaman ayır.",
- "Emek verdiğin bir konuda ilerleme hissi yaşayabilirsin. Sabırlı ol ve hedefini küçük parçalara böl.",
- "Kendine ayıracağın kısa bir mola zihnini toparlamana yardımcı olabilir. Bu hafta dinlenmeyi ihmal etme.",
- "Yeni bir fikir veya davet ilgini çekebilir. Önce ayrıntıları öğren, sonra kararını ver.",
- "Geçmişten kalan bir konuyu kapatıp önüne bakma zamanı olabilir. Kontrol edebildiğin şeylere odaklan."
+const fortuneSymbols=[
+ {name:'Kalp',icon:'♥',text:'Kalp şekli, yakın çevrende sıcak bir konuşma ve samimi bir yakınlaşma temasını çağrıştırıyor.'},
+ {name:'Yol',icon:'〰',text:'Uzun yol izi, yeni bir planı veya küçük bir değişikliği değerlendirebileceğini hatırlatıyor.'},
+ {name:'Kuş',icon:'♧',text:'Kuş sembolü, beklediğin bir haber veya haberleşme fikrini temsil ediyor.'},
+ {name:'Yıldız',icon:'✦',text:'Yıldız, kendine güvenip bir hedefe odaklanma temasını taşıyor.'},
+ {name:'Anahtar',icon:'⚿',text:'Anahtar, çözüm aradığın bir konuda farklı bir kapı düşünmeni çağrıştırıyor.'},
+ {name:'Çiçek',icon:'❀',text:'Çiçek, kendine iyi bakma ve güzel anlara yer açma mesajı taşıyor.'}
 ];
 function showFortune(name){
  const who=(name||player||'Misafir').trim().slice(0,24);
  $('fortuneUser').textContent='@'+who.replace(/^@/,'');
- $('fortuneText').textContent=fortuneTexts[Math.floor(Math.random()*fortuneTexts.length)];
+ const cup=$('fortuneCup');cup.classList.remove('swirl');void cup.offsetWidth;cup.classList.add('swirl');
+ const chosen=[...fortuneSymbols].sort(()=>Math.random()-.5).slice(0,3);
+ $('fortuneSymbols').innerHTML=chosen.map(s=>'<span class="symbol">'+s.icon+' '+s.name+'</span>').join('');
+ const intro=[
+  'Fincanında üç sembol öne çıkıyor. ',
+  'Telve izleri hareketli bir dönemi hatırlatıyor. ',
+  'Bu fincanda üç küçük işaret seçtik. '
+ ][Math.floor(Math.random()*3)];
+ $('fortuneText').textContent=intro+chosen.map(s=>s.text).join(' ');
  $('fortuneModal').style.display='flex';
- say('<b>FAL KÖŞESİ:</b> @'+who+' için eğlence amaçlı fal açıldı.');
+ say('<b>FAL KÖŞESİ:</b> @'+who+' için üç sembollü kahve falı açıldı.');
 }
 $('fortuneOpen').onclick=()=>showFortune(player);
+$('fortuneAgain').onclick=()=>showFortune(player);
 $('fortuneClose').onclick=()=>$('fortuneModal').style.display='none';
 $('fortuneModal').addEventListener('click',e=>{if(e.target===$('fortuneModal'))$('fortuneModal').style.display='none'});
 $('male').onclick=()=>{selectedGender='male';$('male').classList.add('selected');$('female').classList.remove('selected')};
