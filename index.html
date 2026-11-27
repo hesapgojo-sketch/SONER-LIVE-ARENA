@@ -1,272 +1,44 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>SONER LIVE ARENA</title>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#070b18"><title>SONER LIVE BOSS ARENA</title>
 <style>
-:root{--bg:#050914;--panel:rgba(8,15,31,.88);--cyan:#56e7ff;--pink:#ff579f;--gold:#ffd782;--muted:#a9bad5}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Inter,system-ui,Arial;color:#fff}
-#game{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 48%,#142947 0%,#070d1b 58%,#03060d 100%)}canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:linear-gradient(180deg,#020611a8 0%,transparent 24%,transparent 70%,#020611aa 100%)}
-.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.brand,.pill,.panel{background:linear-gradient(145deg,rgba(14,27,50,.94),rgba(5,12,26,.9));border:1px solid rgba(92,214,255,.3);backdrop-filter:blur(16px);box-shadow:0 12px 35px #0008,inset 0 1px #ffffff0b;border-radius:16px}
-.brand{padding:11px 14px;font-weight:950;letter-spacing:1.8px;font-size:13px}.brand span{color:var(--cyan)}
-.pill{padding:10px 13px;font-size:11px;color:#d1def2;letter-spacing:.8px}
-.center{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
-.panel{pointer-events:auto;padding:11px}
-#modebar{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:10px auto 0}
-button{border:1px solid rgba(111,180,220,.25);background:linear-gradient(145deg,#182a47,#0b172d);color:#edf7ff;border-radius:12px;padding:11px 12px;font-weight:800;font-size:11px;letter-spacing:.25px;box-shadow:0 5px 14px #0005;transition:transform .15s,border-color .15s}
-button:active{transform:scale(.96)}
-button.active{background:linear-gradient(135deg,#087f9e,#5140a5);border-color:var(--cyan);box-shadow:0 0 22px #39e6ff55,inset 0 1px #ffffff55}
-#bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
-#feed{max-height:104px;overflow:hidden;font-size:11px;line-height:1.65;color:#dce8ff}
-#feed b{color:var(--cyan)}
-#actions{display:grid;grid-template-columns:repeat(2,minmax(66px,1fr));gap:7px}
-#actions button{min-height:43px;padding:9px 8px}
-#scoreline{display:flex;justify-content:space-between;gap:20px;font-size:12px;margin-bottom:8px;font-weight:800}
-#scoreline strong{color:var(--gold);font-size:15px}
-#leader{font-size:11px;color:#dce8ff;line-height:1.8}
-#leader b{color:var(--gold)}
-.bossHud{display:none;margin-top:9px;padding-top:8px;border-top:1px solid #ffffff1c}
-.bossHud.show{display:block}
-.bossTitle{display:flex;justify-content:space-between;font-size:10px;font-weight:900;letter-spacing:1px;color:#ffd6e6;margin-bottom:5px}
-.hpTrack,.energyTrack{height:11px;background:#070d1b;border:1px solid #ffffff22;border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 5px #0008}
-.hpFill{height:100%;width:100%;background:linear-gradient(90deg,#ff386f,#ff9b55);box-shadow:0 0 12px #ff386f;transition:width .25s}
-.energyFill{height:100%;width:0%;background:linear-gradient(90deg,#16c9ef,#8c72ff);box-shadow:0 0 12px #39e6ff;transition:width .2s}
-.bossHint{font-size:9px;color:#a9bad5;margin-top:5px}
-#battleFlash{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 48%,#ff397766,transparent 55%)}
-#battleFlash.hit{animation:flashHit .35s ease}
-@keyframes flashHit{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
-#actions button{font-size:10px}
-#toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#071426ef;border:1px solid var(--cyan);border-radius:16px;padding:15px 22px;font-weight:950;letter-spacing:1px;display:none;text-align:center;box-shadow:0 0 35px #39e6ff66;z-index:8}
-#fortuneModal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:#020611e8;backdrop-filter:blur(12px)}
-.fortuneCard{width:min(430px,100%);max-height:94vh;overflow:auto;border:1px solid #d6a85d88;border-radius:24px;padding:20px;background:radial-gradient(circle at 50% 0%,#49305b,#10172e 58%,#080e1d);box-shadow:0 25px 90px #000c;text-align:center}
-.fortuneIcon{font-size:32px;filter:drop-shadow(0 0 16px #e7bd6c88)}
-.fortuneCard h2{margin:5px 0;color:#f4d69b;letter-spacing:1.4px}
-.fortuneCard p{color:#e7e0d2;line-height:1.65;font-size:13px;margin:9px 0}
-.fortuneName{color:#68eaff;font-weight:900}
-.fortuneCard .small{color:#aab6ce}
-.cupStage{height:172px;display:flex;align-items:center;justify-content:center;position:relative;margin:6px 0 10px;perspective:600px}
-.saucer{position:absolute;bottom:18px;width:190px;height:34px;border-radius:50%;background:linear-gradient(180deg,#d7c7a6,#766247 55%,#342b2b);box-shadow:0 12px 18px #0008}
-.cup{position:relative;width:132px;height:112px;border-radius:12px 12px 48px 48px;background:linear-gradient(90deg,#f4ead5,#bda982 22%,#f9f0df 48%,#9d8767 100%);border:4px solid #e4d5b9;box-shadow:inset -10px -7px 15px #57442f66,0 10px 25px #0009;transform-origin:50% 85%;z-index:2}
-.cup:before{content:"";position:absolute;left:7px;right:7px;top:4px;height:18px;border-radius:50%;background:radial-gradient(ellipse,#211b20 0 53%,#604631 58%,#e6d6b6 72%);border:2px solid #c5b28f}
-.cup:after{content:"";position:absolute;right:-29px;top:24px;width:38px;height:48px;border:9px solid #d7c5a3;border-left:0;border-radius:0 24px 24px 0}
-.cup.swirl{animation:cupTurn 1.2s ease-in-out}
-@keyframes cupTurn{0%{transform:rotate(0) translateY(0)}35%{transform:rotate(-18deg) translateY(-7px)}70%{transform:rotate(12deg) translateY(-3px)}100%{transform:rotate(0) translateY(0)}}
-.cupMark{position:absolute;z-index:3;font-size:20px;filter:drop-shadow(0 0 5px #fff7);opacity:0;animation:markIn .5s ease forwards}
-@keyframes markIn{to{opacity:1;transform:translateY(0) scale(1)}}
-#fortuneSymbols{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:8px 0}
-.symbol{font-size:11px;color:#f4d69b;border:1px solid #b78c4c66;background:#3a2a3b;padding:6px 10px;border-radius:99px}
-.fortuneActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-#fortuneAgain{background:linear-gradient(100deg,#59402c,#9b7139);border-color:#e7c17b;color:#fff4dc}
-#fortuneClose{width:100%;margin-top:8px;background:#1a2944}
-#join{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 20%,#193b63dd,#050a17f5 70%);display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}
-.joinbox{width:min(440px,100%);max-height:94vh;overflow:auto;background:linear-gradient(155deg,#14294af5,#091326f5);border:1px solid #39e6ff77;border-radius:24px;padding:20px;text-align:center;box-shadow:0 24px 90px #000b}
-.joinbox h1{font-size:25px;letter-spacing:2px;margin:0 0 5px}.joinbox h1 span{color:var(--cyan)}
-.joinbox p{color:#c3d2ee;font-size:13px;line-height:1.5;margin:8px 0 14px}
-.fieldlabel{display:block;text-align:left;color:#d7e7ff;font-size:12px;font-weight:800;margin:12px 0 6px}
-.gender{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.gender button{padding:12px 8px;font-size:13px;border-radius:13px;background:#0a1830;border:1px solid #36547a}
-.gender button.selected{background:linear-gradient(135deg,#087f9e,#573f9c);border-color:var(--cyan);box-shadow:0 0 18px #39e6ff44}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #405577;background:#081327;color:white;font-size:15px;margin:5px 0 10px}
-.primary{width:100%;padding:14px;background:linear-gradient(90deg,#0789a7,#6947ba);font-size:14px}
-.small{font-size:10px;color:#91a4c6;margin-top:12px}
-#help{font-size:11px;color:#b6c7e3;line-height:1.5;margin-top:10px}
-@media(min-width:700px){#hud{max-width:520px;left:50%;transform:translateX(-50%);width:100%;border-left:1px solid #ffffff12;border-right:1px solid #ffffff12}body{background:#02050c}}
-</style>
-</head>
-<body>
-<div id="game"></div>
-<div id="hud">
- <div class="top">
-  <div class="brand">SONER <span>LIVE ARENA</span></div>
-  <div class="pill" id="round">BOSS SAVAŞI · HAZIRLIK</div>
- </div>
- <div>
-  <div class="center"><div class="panel" style="min-width:190px">
-   <div id="scoreline"><span>🔵 MAVİ <strong id="blue">0</strong></span><span>🔴 KIRMIZI <strong id="red">0</strong></span></div>
-   <div id="leader">🏆 Lider: <b id="leadername">Henüz yok</b><br>⏱️ <span id="timer">60</span> saniye</div>
-   <div class="bossHud" id="bossHud">
-    <div class="bossTitle"><span>🐉 ARENA BOSS'U</span><span><b id="bossHpText">100</b>% CAN</span></div>
-    <div class="hpTrack"><div class="hpFill" id="bossHpFill"></div></div>
-    <div class="bossHint">❤️ Beğeni: enerji · 💬 Yorum: saldırı · 🎁 Hediye: güçlü darbe</div>
-    <div class="energyTrack" style="margin-top:6px"><div class="energyFill" id="teamEnergy"></div></div>
-   </div>
-  </div></div>
-  <div id="modebar" style="margin-top:8px;pointer-events:auto">
-   <button data-mode="race">🏁 PARKUR</button><button data-mode="teams">⚔️ TAKIM</button><button data-mode="tug">🪢 HALAT</button><button data-mode="survival">☄️ HAYATTA KAL</button><button class="active" data-mode="boss">🐉 BOSS ARENA</button>
-  </div>
- </div>
- <div id="bottom">
-  <div class="panel"><div id="feed"><b>SİSTEM:</b> Boss Arena hazır. Beğeniyle takım enerjisini doldur, yorumla saldır, test hediyesiyle güçlü darbe indir.</div></div>
-  <div class="panel" id="actions">
-   <button id="comment">💬 YORUM / SALDIR</button><button id="like">❤️ BEĞENİ / ENERJİ</button><button id="gift">🎁 HEDİYE / GÜÇ</button><button id="joinbtn">➕ SAVAŞA KATIL</button>
-  </div>
- </div>
-</div>
-<div id="toast"></div><div id="battleFlash"></div>
-<div id="fortuneModal">
- <div class="fortuneCard">
-  <div class="fortuneIcon">✦ ☕ ✦</div>
-  <div class="small">SONER LIVE ARENA · KAHVE FALI</div>
-  <h2>FİNCANIN AÇILIYOR</h2>
-  <p><span class="fortuneName" id="fortuneUser">Misafir</span> için fincan çevriliyor...</p>
-  <div class="cupStage"><div class="saucer"></div><div class="cup" id="fortuneCup"></div></div>
-  <div id="fortuneSymbols"></div>
-  <p id="fortuneText">Telve şekilleri beliriyor...</p>
-  <div class="small">Tamamen eğlence amaçlı, rastgele oluşturulmuş yorumdur; gerçek bir kehanet veya kesin gelecek bilgisi değildir.</div>
-  <div class="fortuneActions"><button id="fortuneAgain">↻ YENİ FAL</button><button id="fortuneClose">KAPAT</button></div>
- </div>
-</div>
-<div id="join"><div class="joinbox">
- <h1>SONER <span>LIVE ARENA</span></h1><p>İzleyicilerin yarıştığı canlı oyun arenası. İlk prototip: dokunmatik kontrol ve simüle edilmiş TikTok olayları.</p>
- <label class="fieldlabel" for="playername">OYUNCU ADIN</label>
- <input id="playername" maxlength="18" placeholder="TikTok kullanıcı adın">
- <span class="fieldlabel">KARAKTERİNİ SEÇ</span>
- <div class="gender"><button type="button" class="selected" id="male">👨 ERKEK</button><button type="button" id="female">👩 KADIN</button></div>
- <button class="primary" id="start" type="button" style="margin-top:14px">ARENA'YA GİR</button>
- <div id="help">🏁 Mod seç · 💬 Yorumla puan kazan · 🎁 Hediyeyle özel efekt aç</div>
- <div class="small">Test sürümü: TikTok bağlantısı henüz etkin değil.</div>
- </div></div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const mount=document.querySelector('#game');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x080d1b);scene.fog=new THREE.Fog(0x080d1b,18,55);
-const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,100);camera.position.set(0,7.5,15.5);camera.lookAt(0,1.1,0);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;mount.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0x9fcaff,0x15152e,2));
-const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(5,12,8);key.castShadow=true;scene.add(key);
-const cyan=new THREE.PointLight(0x19dfff,28,30);cyan.position.set(-8,5,1);scene.add(cyan);
-const pink=new THREE.PointLight(0xff278b,25,30);pink.position.set(8,4,-2);scene.add(pink);
-const mat=(c,metal=0)=>new THREE.MeshStandardMaterial({color:c,metalness:metal,roughness:.35});
-const floor=new THREE.Mesh(new THREE.CylinderGeometry(9,9,.5,64),mat(0x111d38,.4));floor.position.y=-.35;floor.receiveShadow=true;scene.add(floor);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(8.5,.09,12,100),new THREE.MeshBasicMaterial({color:0x28dfff}));ring.rotation.x=Math.PI/2;ring.position.y=-.07;scene.add(ring);
-for(let i=0;i<24;i++){let a=i/24*Math.PI*2;let p=new THREE.Mesh(new THREE.BoxGeometry(.16,.5,.16),mat(i%2?0x1c3b69:0x1a8ca5,.3));p.position.set(Math.cos(a)*8.8,.1,Math.sin(a)*8.8);p.rotation.y=-a;p.castShadow=true;scene.add(p)}
-const grid=new THREE.GridHelper(18,18,0x1a6b91,0x172846);grid.position.y=-.08;scene.add(grid);
-function makeDude(gender,color,x,z,scale=1){
- const g=new THREE.Group(),skin=mat(0xc98f70),cloth=mat(color,.24),pants=mat(0x17243a,.16),hair=mat(gender==='female'?0x24170f:0x191512),shoe=mat(0x080d17,.35),trim=mat(0xe4edf7,.55);
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(gender==='female'?.29:.33,.62,8,16),cloth);torso.position.y=1.17;g.add(torso);
- const chest=new THREE.Mesh(new THREE.SphereGeometry(.30,20,16),cloth);chest.scale.set(1,.72,.72);chest.position.set(0,1.28,.015);g.add(chest);
- const hips=new THREE.Mesh(new THREE.SphereGeometry(.28,20,16),pants);hips.scale.set(1,.72,.78);hips.position.y=.73;g.add(hips);
- const neck=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,.2,16),skin);neck.position.y=1.62;g.add(neck);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.255,32,24),skin);head.scale.set(.88,1.12,.92);head.position.y=1.91;g.add(head);
- const earGeo=new THREE.SphereGeometry(.055,12,10);for(const s of [-1,1]){const ear=new THREE.Mesh(earGeo,skin);ear.position.set(s*.235,1.9,0);g.add(ear)}
- const eyeWhite=mat(0xf8f3e9),pupil=mat(0x171a24),brow=mat(0x38261d);
- for(const ex of [-.09,.09]){const e=new THREE.Mesh(new THREE.SphereGeometry(.028,12,10),eyeWhite);e.position.set(ex,1.96,.219);g.add(e);const p=new THREE.Mesh(new THREE.SphereGeometry(.014,10,8),pupil);p.position.set(ex,1.96,.242);g.add(p);const br=new THREE.Mesh(new THREE.BoxGeometry(.085,.018,.025),brow);br.position.set(ex,2.015,.22);g.add(br)}
- const nose=new THREE.Mesh(new THREE.SphereGeometry(.04,12,10),skin);nose.scale.set(.7,1.15,.85);nose.position.set(0,1.88,.245);g.add(nose);
- const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.267,24,18,0,Math.PI*2,0,Math.PI*.62),hair);hairCap.scale.set(1.03,1.05,1.02);hairCap.position.set(0,2.045,-.015);g.add(hairCap);
- if(gender==='female'){const back=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.52,6,12),hair);back.position.set(0,1.77,-.20);g.add(back);for(const s of [-1,1]){const lock=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.43,6,12),hair);lock.position.set(s*.22,1.78,-.015);g.add(lock)}}
- else {const fringe=new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),hair);fringe.scale.set(1,.52,.85);fringe.position.set(0,2.12,.14);g.add(fringe)}
- for(const s of [-1,1]){
-  const shoulder=new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),cloth);shoulder.position.set(s*.34,1.38,0);g.add(shoulder);
-  const upperArm=new THREE.Mesh(new THREE.CapsuleGeometry(.095,.30,6,12),cloth);upperArm.position.set(s*.40,1.14,0);upperArm.rotation.z=s*-.12;g.add(upperArm);
-  const forearm=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.25,6,12),cloth);forearm.position.set(s*.42,.91,.015);forearm.rotation.z=s*.08;g.add(forearm);
-  const hand=new THREE.Mesh(new THREE.SphereGeometry(.075,14,12),skin);hand.position.set(s*.43,.75,.025);g.add(hand);
-  const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.32,6,12),pants);thigh.position.set(s*.15,.49,0);g.add(thigh);
-  const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.085,.30,6,12),pants);shin.position.set(s*.15,.22,.015);g.add(shin);
-  const foot=new THREE.Mesh(new THREE.BoxGeometry(.22,.11,.34),shoe);foot.position.set(s*.15,.055,.09);g.add(foot);
- }
- const belt=new THREE.Mesh(new THREE.TorusGeometry(.255,.022,8,28),trim);belt.rotation.x=Math.PI/2;belt.position.y=.77;g.add(belt);
- const badge=new THREE.Mesh(new THREE.BoxGeometry(.16,.18,.025),trim);badge.position.set(0,1.18,.305);g.add(badge);
- g.position.set(x,0,z);g.scale.setScalar(scale);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(g);return g
-}
-let selectedGender='male';
-let hero=makeDude('male',0x28dfff,0,3,1.15);
-const rivals=[];for(let i=0;i<7;i++){const a=i/7*Math.PI*2;rivals.push(makeDude(i%2?'female':'male',i%2?0xff4b9a:0x427bff,Math.cos(a)*4,Math.sin(a)*4,.82))}
-const obstacles=[];for(let i=0;i<9;i++){const o=new THREE.Mesh(new THREE.BoxGeometry(1.1,.8,.7),mat(i%2?0x7b3cff:0x12a9bd,.4));const a=i/9*Math.PI*2;o.position.set(Math.cos(a)*5,.3,Math.sin(a)*5);o.rotation.y=a;o.castShadow=true;scene.add(o);obstacles.push(o)}
-const boss=new THREE.Group();
-const bossSkin=mat(0x321b52,.42),bossArmor=mat(0x6b2d91,.62),bossGold=mat(0xffbd58,.72),bossEye=new THREE.MeshBasicMaterial({color:0xffd34d});
-const bossBody=new THREE.Mesh(new THREE.SphereGeometry(1.45,32,24),bossSkin);bossBody.scale.set(1.05,1.15,.82);bossBody.position.y=2.25;bossBody.castShadow=true;boss.add(bossBody);
-const bossChest=new THREE.Mesh(new THREE.SphereGeometry(.88,24,18),bossArmor);bossChest.scale.set(1,.85,.78);bossChest.position.set(0,2.12,.62);boss.add(bossChest);
-const bossHead=new THREE.Mesh(new THREE.SphereGeometry(.82,32,24),bossSkin);bossHead.scale.set(1.08,.82,1);bossHead.position.set(0,3.55,.72);bossHead.castShadow=true;boss.add(bossHead);
-const bossSnout=new THREE.Mesh(new THREE.ConeGeometry(.46,.9,6),bossArmor);bossSnout.rotation.x=Math.PI/2;bossSnout.position.set(0,3.28,1.45);boss.add(bossSnout);
-for(const s of [-1,1]){
- const eye=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),bossEye);eye.position.set(s*.39,3.65,1.36);boss.add(eye);
- const horn=new THREE.Mesh(new THREE.ConeGeometry(.19,.9,8),bossGold);horn.position.set(s*.53,4.35,.55);horn.rotation.z=s*-.35;boss.add(horn);
- const wing=new THREE.Mesh(new THREE.ConeGeometry(1.2,2.15,5),bossArmor);wing.position.set(s*1.55,2.85,-.25);wing.rotation.z=s*-.95;wing.rotation.x=.25;boss.add(wing);
- const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.85,6,12),bossSkin);arm.position.set(s*1.1,1.85,.35);arm.rotation.z=s*.55;boss.add(arm);
-}
-const bossAura=new THREE.Mesh(new THREE.TorusGeometry(2.25,.055,10,80),new THREE.MeshBasicMaterial({color:0xb14bff,transparent:true,opacity:.75}));bossAura.rotation.x=Math.PI/2;bossAura.position.y=.15;boss.add(bossAura);
-boss.visible=false;boss.position.set(0,0,-1.3);boss.scale.setScalar(1.05);scene.add(boss);
-let bossHit=0,teamEnergyValue=0;
-let mode='boss',player='Misafir',blue=0,red=0,time=60,active=false,round=1,heroX=0,heroZ=3,progress=0,bossHP=100,players={};
-const $=id=>document.getElementById(id);
-function say(msg){$('feed').innerHTML=msg+'<br>'+$('feed').innerHTML.split('<br>').slice(0,4).join('<br>')}
-function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1300)}
-function updateScore(){$('blue').textContent=blue;$('red').textContent=red;$('timer').textContent=time}
-function updateBossHud(){$('bossHpText').textContent=Math.ceil(bossHP);$('bossHpFill').style.width=Math.max(0,bossHP)+'%';$('teamEnergy').style.width=teamEnergyValue+'%';$('bossHud').classList.toggle('show',mode==='boss')}
-function bossHitEffect(power){bossHit=0.32;boss.scale.setScalar(1.05+Math.min(.22,power*.012));$('battleFlash').classList.remove('hit');void $('battleFlash').offsetWidth;$('battleFlash').classList.add('hit');toast(power>=15?'🔥 GÜÇLÜ DARBE!':'⚡ İSABET!')}
-function updateBossHud(){$('bossHpText').textContent=Math.ceil(bossHP);$('bossHpFill').style.width=Math.max(0,bossHP)+'%';$('teamEnergy').style.width=teamEnergyValue+'%';$('bossHud').classList.toggle('show',mode==='boss')}
-function reset(){blue=0;red=0;time=60;progress=0;bossHP=100;teamEnergyValue=0;heroX=0;heroZ=3;hero.position.set(0,0,3);boss.visible=mode==='boss';obstacles.forEach((o,i)=>o.visible=mode==='race'||mode==='survival');$('round').textContent='MAÇ '+String(round).padStart(2,'0')+' · '+mode.toUpperCase();updateScore();updateBossHud();active=true}
-function addPlayer(name){if(!players[name])players[name]={score:0,wins:0};$('leadername').textContent=name;say('<b>'+name+'</b> arenaya katıldı.')}
-function act(type,name=player){if(!active)reset();addPlayer(name);const p=players[name];let pts=0;
- if(mode==='boss'){
-  if(type==='comment'){pts=2;bossHP=Math.max(0,bossHP-2);bossHitEffect(2);say('<b>'+name+'</b> saldırı yaptı · Boss -2%')}
-  if(type==='like'){pts=1;teamEnergyValue=Math.min(100,teamEnergyValue+2);if(teamEnergyValue>=100){teamEnergyValue=0;bossHP=Math.max(0,bossHP-8);bossHitEffect(8);say('<b>TAKIM GÜCÜ!</b> Ortak beğeni enerjisi özel saldırı yaptı · Boss -8%')}else say('<b>'+name+'</b> enerji verdi · Takım enerjisi %'+teamEnergyValue)}
-  if(type==='gift'){pts=12;bossHP=Math.max(0,bossHP-15);bossHitEffect(15);toast('✨ ÖZEL GÜÇ SALDIRISI!');say('<b>'+name+'</b> özel güç saldırısı yaptı · Boss -15%')}
-  if(type==='join'){pts=0;say('<b>'+name+'</b> savaşa katıldı.')}
-  p.score+=pts;updateBossHud();
-  if(bossHP<=0){active=false;toast('🏆 BOSS YENİLDİ!');say('<b>ZAFER!</b> İzleyiciler bossu birlikte yendi.');boss.visible=false}
- }else{
-  if(type==='comment'){pts=mode==='tug'?3:2;if(mode==='race'){progress+=.7;hero.position.z-=.22}else if(mode==='teams'){blue+=2}else if(mode==='tug'){blue+=3}else if(mode==='survival'){heroX+=(Math.random()-.5)*1.2;heroZ-=.25}}
-  if(type==='like'){pts=1;if(mode==='teams'||mode==='tug')blue+=1;else progress+=.15}
-  if(type==='gift'){pts=12;if(mode==='tug')blue+=12;else if(mode==='teams')blue+=10;else progress+=2;toast('ÖZEL GÜÇ AKTİF!')}
-  if(type==='join'){pts=0;say('<b>'+name+'</b> yarışmacı listesine eklendi.')}
-  p.score+=pts;
- }
- if(type!=='join'&&mode!=='boss')say('<b>'+name+'</b> '+({comment:'yorum gönderdi',like:'beğeni bıraktı',gift:'hediye gönderdi'}[type])+' · +'+pts+' puan');
- if(mode==='teams'||mode==='tug')red=Math.max(red,Math.floor(Math.random()*blue*.75));$('leadername').textContent=Object.entries(players).sort((a,b)=>b[1].score-a[1].score)[0]?.[0]||'Henüz yok';updateScore();
-}
-$('comment').onclick=()=>act('comment');$('like').onclick=()=>act('like');$('gift').onclick=()=>act('gift');$('joinbtn').onclick=()=>act('join');
-const fortuneSymbols=[
- {name:'Kalp',icon:'♥',text:'Kalp şekli, yakın çevrende sıcak bir konuşma ve samimi bir yakınlaşma temasını çağrıştırıyor.'},
- {name:'Yol',icon:'〰',text:'Uzun yol izi, yeni bir planı veya küçük bir değişikliği değerlendirebileceğini hatırlatıyor.'},
- {name:'Kuş',icon:'♧',text:'Kuş sembolü, beklediğin bir haber veya haberleşme fikrini temsil ediyor.'},
- {name:'Yıldız',icon:'✦',text:'Yıldız, kendine güvenip bir hedefe odaklanma temasını taşıyor.'},
- {name:'Anahtar',icon:'⚿',text:'Anahtar, çözüm aradığın bir konuda farklı bir kapı düşünmeni çağrıştırıyor.'},
- {name:'Çiçek',icon:'❀',text:'Çiçek, kendine iyi bakma ve güzel anlara yer açma mesajı taşıyor.'}
-];
-function showFortune(name){
- const who=(name||player||'Misafir').trim().slice(0,24);
- $('fortuneUser').textContent='@'+who.replace(/^@/,'');
- const cup=$('fortuneCup');cup.classList.remove('swirl');void cup.offsetWidth;cup.classList.add('swirl');
- const chosen=[...fortuneSymbols].sort(()=>Math.random()-.5).slice(0,3);
- $('fortuneSymbols').innerHTML=chosen.map(s=>'<span class="symbol">'+s.icon+' '+s.name+'</span>').join('');
- const intro=[
-  'Fincanında üç sembol öne çıkıyor. ',
-  'Telve izleri hareketli bir dönemi hatırlatıyor. ',
-  'Bu fincanda üç küçük işaret seçtik. '
- ][Math.floor(Math.random()*3)];
- $('fortuneText').textContent=intro+chosen.map(s=>s.text).join(' ');
- $('fortuneModal').style.display='flex';
- say('<b>FAL KÖŞESİ:</b> @'+who+' için üç sembollü kahve falı açıldı.');
-}
-$('fortuneOpen').onclick=()=>showFortune(player);
-$('fortuneAgain').onclick=()=>showFortune(player);
-$('fortuneClose').onclick=()=>$('fortuneModal').style.display='none';
-$('fortuneModal').addEventListener('click',e=>{if(e.target===$('fortuneModal'))$('fortuneModal').style.display='none'});
-$('male').onclick=()=>{selectedGender='male';$('male').classList.add('selected');$('female').classList.remove('selected')};
-$('female').onclick=()=>{selectedGender='female';$('female').classList.add('selected');$('male').classList.remove('selected')};
-$('start').addEventListener('click',()=>{
- player=$('playername').value.trim()||'Misafir';
- // Önce giriş katmanını kapat: 3D karakter oluşturulurken hata olsa bile kullanıcı oyuna geçebilsin.
- $('join').style.display='none';
- try{scene.remove(hero);hero=makeDude(selectedGender,0x28dfff,0,3,1.15)}catch(err){console.error('Avatar yükleme hatası:',err)}
- try{addPlayer(player);say('<b>KARAKTER:</b> '+(selectedGender==='female'?'Kadın':'Erkek')+' seçildi.');reset();toast('ARENA BAŞLADI')}
- catch(err){console.error('Arena başlatma hatası:',err);$('round').textContent='ARENA AÇIK';}
-});
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;round++;reset();toast(mode==='boss'?'BOSS SAVAŞI BAŞLADI':mode.toUpperCase())});
-function move(dx,dz){heroX=Math.max(-6,Math.min(6,heroX+dx));heroZ=Math.max(-6,Math.min(6,heroZ+dz));hero.position.x=heroX;hero.position.z=heroZ;progress+=.1}
-let touch=null;renderer.domElement.addEventListener('touchstart',e=>{touch={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});renderer.domElement.addEventListener('touchend',e=>{if(!touch)return;let dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;if(Math.abs(dx)+Math.abs(dy)>18)move(Math.sign(dx)*.65,Math.sign(dy)*.65);touch=null},{passive:true});
-window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')move(-.5,0);if(e.key==='ArrowRight'||e.key==='d')move(.5,0);if(e.key==='ArrowUp'||e.key==='w')move(0,-.5);if(e.key==='ArrowDown'||e.key==='s')move(0,.5)});
-let last=0;function animate(t){requestAnimationFrame(animate);let dt=Math.min(.05,(t-last)/1000||0);last=t;
- hero.rotation.y=Math.sin(t*.001)*.12;hero.position.y=Math.abs(Math.sin(t*.004))*.06;
- rivals.forEach((r,i)=>{let a=t*.00035+i/7*Math.PI*2;r.position.x=Math.cos(a)*4;r.position.z=Math.sin(a)*4;r.rotation.y=-a});
- obstacles.forEach((o,i)=>{o.rotation.y+=dt*.18*(i%2?1:-1)});
- boss.rotation.y+=dt*.25;boss.position.y=mode==='boss'?Math.sin(t*.001)*.25:0;if(bossHit>0){bossHit=Math.max(0,bossHit-dt);boss.scale.lerp(new THREE.Vector3(1.05,1.05,1.05),dt*7)}
- camera.position.x=Math.sin(t*.00015)*.7;camera.lookAt(0,1.05,0);renderer.render(scene,camera);
- if(active&&t%1000<18){time=Math.max(0,time-1);updateScore();if(time===0){active=false;round++;toast(mode==='boss'?'SÜRE DOLDU':'MAÇ TAMAMLANDI');say('<b>SONUÇ:</b> Süre sona erdi. Yeni tur için mod seç.')}}}
-requestAnimationFrame(animate);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script>
-</body></html>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050914;color:#f5f7ff;font-family:system-ui,Arial}#world{position:fixed;inset:0;width:100%;height:100%}.top{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;display:flex;justify-content:space-between;padding:13px;pointer-events:none}.brand,.round,.hud,.feed,.controls{background:#09162be8;border:1px solid #4deaff55;box-shadow:0 12px 35px #0008;backdrop-filter:blur(12px)}.brand,.round{border-radius:30px;padding:10px 13px;font-size:11px;font-weight:900}.brand span{color:#54eaff}.round{color:#c5d5f4}.hud{position:fixed;top:65px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:440px;border-radius:17px;padding:12px}.line{display:flex;justify-content:space-between;font-size:11px;font-weight:900}.line b{color:#ffd36a}.track,.energytrack{height:12px;background:#020714;border-radius:20px;overflow:hidden;margin-top:7px}.health{height:100%;width:100%;background:linear-gradient(90deg,#ff326c,#ff9254,#ffdb70);transition:width .2s}.energytrack{height:7px}.energy{height:100%;width:0;background:linear-gradient(90deg,#21d7ff,#9b69ff);transition:width .2s}.stats{display:flex;justify-content:space-between;font-size:10px;color:#dce7ff;margin-top:8px}.feed{position:fixed;left:12px;bottom:165px;width:42%;max-width:210px;max-height:130px;overflow:hidden;border-radius:14px;padding:9px;font-size:10px;line-height:1.5;color:#c8d8f3}.feed strong{color:#54eaff}.controls{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0));width:55%;max-width:300px;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:9px;border-radius:17px}button{min-height:46px;padding:10px 6px;border-radius:12px;border:1px solid #52739b;background:linear-gradient(145deg,#142847,#101a35);color:white;font-weight:900;font-size:11px;touch-action:manipulation}button:active{filter:brightness(1.4);transform:scale(.97)}.controls .join{grid-column:1/-1;background:linear-gradient(100deg,#087e9f,#5c42ad);border:0}.toast{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);opacity:0;background:#111b36;border:1px solid #72edff;border-radius:30px;padding:12px 18px;font-weight:900;pointer-events:none;transition:.2s;white-space:nowrap}.toast.show{opacity:1}.modal{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:18px;background:#02050fdb;backdrop-filter:blur(12px)}.card{width:min(440px,100%);max-height:92dvh;overflow:auto;padding:22px;border-radius:24px;background:linear-gradient(155deg,#14294a,#091326);border:1px solid #49dcff88;box-shadow:0 25px 90px #000c;text-align:center}.card h1{font-size:23px;margin:0 0 8px}.card h1 span{color:#54eaff}.card p{font-size:13px;line-height:1.5;color:#bdcce7}.card label{display:block;text-align:left;font-size:11px;font-weight:900;margin:14px 0 6px}input{width:100%;padding:14px;border-radius:11px;background:#061126;color:white;border:1px solid #405b80;font-size:16px}.gender{display:grid;grid-template-columns:1fr 1fr;gap:9px}.gender .selected{border-color:#54eaff;background:linear-gradient(120deg,#087e9f,#5c42ad)}.primary{width:100%;margin-top:15px;padding:16px;border:0;background:linear-gradient(100deg,#078aa8,#6947ba);font-size:14px}.note{font-size:10px;color:#91a4c6;line-height:1.5;margin-top:12px}@media(max-height:690px){.hud{top:57px;padding:9px}.feed{bottom:145px;max-height:90px}.controls{bottom:6px;gap:5px;padding:7px}.controls button{min-height:39px}.card{padding:16px}}
+</style></head><body>
+<canvas id="world"></canvas><header class="top"><div class="brand">SONER <span>LIVE ARENA</span></div><div class="round" id="round">BOSS SAVAŞI · HAZIRLIK</div></header>
+<section class="hud"><div class="line"><span>🐉 VOID DRAGON · ARENA BOSS'U</span><span><b id="hpText">100</b>% CAN</span></div><div class="track"><div class="health" id="health"></div></div><div class="line" style="margin-top:9px"><span>⚡ TOPLULUK ENERJİSİ</span><span id="energyText">0 / 100</span></div><div class="energytrack"><div class="energy" id="energy"></div></div><div class="stats"><span>👥 <b id="players">1</b> savaşçı</span><span>🏆 <b id="leader">—</b></span><span>⏱ <b id="timer">90</b>s</span></div></section>
+<div class="feed" id="feed"><div><strong>SİSTEM:</strong> Arena hazır. Savaşa katıl!</div></div>
+<section class="controls"><button id="attack">⚔️ SALDIR</button><button id="like">❤️ BEĞENİ</button><button id="gift">🎁 TEST HEDİYESİ</button><button id="comment">💬 YORUM</button><button class="join" id="joinBtn">➕ SAVAŞA KATIL</button></section>
+<div class="toast" id="toast"></div>
+<div class="modal" id="entry"><div class="card"><h1>SONER <span>LIVE BOSS ARENA</span></h1><p>Devasa ejderhaya karşı topluluk savaşı. Karakterini seç ve arenaya katıl.</p><label for="nickname">OYUNCU ADI</label><input id="nickname" maxlength="20" placeholder="TikTok kullanıcı adın"><label>KARAKTERİNİ SEÇ</label><div class="gender"><button type="button" id="male" class="selected">👨 ERKEK</button><button type="button" id="female">👩 KADIN</button></div><button class="primary" type="button" id="enter">ARENA'YA GİR</button><div class="note">Bu sürüm bağımsız çalışan tarayıcı prototipidir. TikTok LIVE bağlantısı henüz yapılmadı; hediye, yorum ve beğeni düğmeleri test amaçlıdır.</div></div></div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d');
+let w=0,h=0,dpr=1,player='Misafir',gender='male',joined=false,hp=100,energy=0,seconds=90,finished=false,score={},parts=[],last=0,hit=0,toastTimer;
+function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;cv.width=Math.floor(w*dpr);cv.height=Math.floor(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1400)}
+function say(t){let d=document.createElement('div');d.innerHTML=t;$('feed').prepend(d);while($('feed').children.length>5)$('feed').lastChild.remove()}
+function update(){ $('hpText').textContent=hp;$('health').style.width=hp+'%';$('energyText').textContent=energy+' / 100';$('energy').style.width=energy+'%';$('timer').textContent=seconds;$('players').textContent=Math.max(1,Object.keys(score).length);let b=Object.entries(score).sort((a,b)=>b[1]-a[1])[0];$('leader').textContent=b?b[0]:'—'}
+function burst(x,y,color,n){for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,s=1+Math.random()*5;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,life:50,r:2+Math.random()*4,c:color})}}
+function damage(n,who){if(finished)return;hp=Math.max(0,hp-n);hit=1;burst(w*.5,h*.43,'#ff659d',25);say('<strong>'+who+'</strong> Boss’a '+n+' hasar verdi.');if(!hp){finished=true;$('round').textContent='BOSS YENİLDİ · ZAFER';toast('🏆 EJDERHA YENİLDİ!');burst(w/2,h*.4,'#ffd66d',100)}update()}
+function act(type){if(!joined){toast('Önce arenaya katıl');return}if(finished){hp=100;energy=0;seconds=90;finished=false;$('round').textContent='YENİ BOSS SAVAŞI';update();toast('Yeni savaş başladı');return}score[player]=score[player]||0;
+if(type==='attack'){score[player]+=2;damage(2,player+' saldırdı')}
+if(type==='comment'){score[player]+=2;damage(1,player+' yorumla destek verdi')}
+if(type==='like'){score[player]++;energy=Math.min(100,energy+4);say('<strong>'+player+'</strong> takıma enerji verdi.');if(energy===100){energy=0;damage(10,'TOPLULUK ÖZEL SALDIRISI');toast('⚡ TOPLULUK GÜCÜ!')}update()}
+if(type==='gift'){score[player]+=12;damage(15,player+' test hediyesi gönderdi');toast('✨ ÖZEL GÜÇ!')}
+if(type==='join'){say('<strong>'+player+'</strong> savaşa katıldı.');toast('Savaşçı kaydedildi')}update()}
+$('male').addEventListener('click',()=>{gender='male';$('male').classList.add('selected');$('female').classList.remove('selected')});
+$('female').addEventListener('click',()=>{gender='female';$('female').classList.add('selected');$('male').classList.remove('selected')});
+$('enter').addEventListener('click',()=>{player=$('nickname').value.trim().replace(/[<>]/g,'').slice(0,20)||'Misafir';joined=true;score[player]=0;$('entry').style.display='none';say('<strong>'+player+'</strong> arenaya katıldı.');toast('ARENA’YA HOŞ GELDİN');update()});
+$('nickname').addEventListener('keydown',e=>{if(e.key==='Enter')$('enter').click()});
+$('attack').addEventListener('click',()=>act('attack'));$('like').addEventListener('click',()=>act('like'));$('gift').addEventListener('click',()=>act('gift'));$('comment').addEventListener('click',()=>act('comment'));$('joinBtn').addEventListener('click',()=>act('join'));
+function poly(a,fill,stroke){ctx.beginPath();ctx.moveTo(a[0][0],a[0][1]);for(let i=1;i<a.length;i++)ctx.lineTo(a[i][0],a[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
+function oval(x,y,rx,ry,c){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+function arena(t){let g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#070d20');g.addColorStop(.5,'#172044');g.addColorStop(1,'#050a18');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);let glow=ctx.createRadialGradient(w/2,h*.4,5,w/2,h*.4,w*.7);glow.addColorStop(0,'#60359a88');glow.addColorStop(1,'#06102000');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+let y=h*.55;ctx.save();ctx.beginPath();ctx.rect(0,y,w,h-y);ctx.clip();ctx.strokeStyle='#2c7ba455';for(let i=-12;i<=12;i++){ctx.beginPath();ctx.moveTo(w/2+i*8,y);ctx.lineTo(w/2+i*w*.12,h);ctx.stroke()}for(let j=0;j<12;j++){let yy=y+(h-y)*(j/11)**2;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke()}ctx.restore();ctx.beginPath();ctx.ellipse(w/2,h*.78,w*.46,h*.1,0,0,Math.PI*2);ctx.strokeStyle='#22dfff';ctx.lineWidth=5;ctx.shadowBlur=22;ctx.shadowColor='#22dfff';ctx.stroke();ctx.shadowBlur=0}
+function dragon(t){let s=Math.min(w/390,h/760)*1.05,x=w/2,y=h*.455;ctx.save();ctx.translate(x+(hit?Math.sin(t*.08)*hit*6:0),y);ctx.scale(s*(1+Math.sin(t*.002)*.018),s);for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(0,120+i*7,130+i*13,22+i*4,0,0,Math.PI*2);ctx.strokeStyle=i?'#35dfff44':'#b55cffaa';ctx.stroke()}
+let f=Math.sin(t*.002)*17;poly([[-55,-5],[-180,-105-f],[-153,7],[-125,37],[-93,18],[-62,53]],'#32184f','#9b55d1');poly([[55,-5],[180,-105+f],[153,7],[125,37],[93,18],[62,53]],'#32184f','#9b55d1');poly([[-55,-5],[-180,-105-f],[-135,-33],[-102,10]],'#63308c');poly([[55,-5],[180,-105+f],[135,-33],[102,10]],'#63308c');
+let b=ctx.createRadialGradient(-30,5,10,0,30,115);b.addColorStop(0,'#9864c4');b.addColorStop(.6,'#48266f');b.addColorStop(1,'#17132f');oval(0,45,76,100,b);oval(0,54,45,75,'#9a648a');poly([[-48,-10],[-55,-80],[-36,-127],[0,-142],[38,-125],[55,-80],[48,-8]],'#48236f','#b36ae0');oval(0,-118,60,48,'#61348b');poly([[-42,-126],[-74,-163],[-22,-146]],'#9a61c7');poly([[42,-126],[74,-163],[22,-146]],'#9a61c7');poly([[-37,-148],[-58,-218],[-12,-168]],'#f4c66a');poly([[37,-148],[58,-218],[12,-168]],'#f4c66a');poly([[-47,-112],[-32,-76],[0,-65],[32,-76],[47,-112],[0,-99]],'#321d53','#c17be1');for(let q of [-1,1]){oval(q*25,-126,12,9,'#ffd76b');oval(q*25,-126,3,8,'#25162f');poly([[q*55,90],[q*78,140],[q*55,162],[q*32,140]],'#40205e','#a66bd0')}let core=ctx.createRadialGradient(0,28,2,0,28,32);core.addColorStop(0,'#fff');core.addColorStop(.4,'#5df4ff');core.addColorStop(1,'#5742b5');oval(0,28,22,28,core);ctx.restore()}
+function frame(t){arena(t);dragon(t);if(Math.random()<.22)parts.push({x:Math.random()*w,y:h*.4+Math.random()*h*.5,vx:(Math.random()-.5)*.5,vy:-.7,life:45,r:2,c:Math.random()>.5?'#39dfff':'#c76aff'});for(let i=parts.length-1;i>=0;i--){let p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.02;p.life--;ctx.globalAlpha=Math.max(0,p.life/50);oval(p.x,p.y,p.r,p.r,p.c);ctx.globalAlpha=1;if(p.life<=0)parts.splice(i,1)}hit=Math.max(0,hit-.05);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);setInterval(()=>{if(joined&&!finished&&seconds>0){seconds--;update();if(seconds===0){$('round').textContent='SÜRE DOLDU';toast('SÜRE DOLDU')}}},1000);update();
+})();
+</script></body></html>
