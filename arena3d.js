@@ -1,4 +1,14 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+let THREE;
+try {
+  THREE = await import("https://unpkg.com/three@0.160.0/build/three.module.js");
+} catch (firstError) {
+  try { THREE = await import("https://esm.sh/three@0.160.0"); }
+  catch (secondError) {
+    const host = document.getElementById("arena3d");
+    if (host) host.textContent = "3D motoru yüklenemedi. İnternet bağlantısını kontrol edip sayfayı yenile.";
+    throw secondError;
+  }
+}
 
 (() => {
   const host = document.getElementById("arena3d");
@@ -10,7 +20,13 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   camera.position.set(0, 5.6, 19);
   camera.lookAt(0, 3.4, 0);
 
-  const renderer = new THREE.WebGLRenderer({antialias:false, alpha:false, powerPreference:"high-performance"});
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({antialias:false, alpha:false, powerPreference:"high-performance"});
+  } catch (error) {
+    host.textContent = "Bu tarayıcıda WebGL 3D desteği açılamadı.";
+    throw error;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
