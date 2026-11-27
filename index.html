@@ -28,6 +28,15 @@ button.active{background:linear-gradient(135deg,#087f9e,#5140a5);border-color:va
 #leader{font-size:11px;color:#dce8ff;line-height:1.8}
 #leader b{color:var(--gold)}
 #toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#071426ef;border:1px solid var(--cyan);border-radius:16px;padding:15px 22px;font-weight:950;letter-spacing:1px;display:none;text-align:center;box-shadow:0 0 35px #39e6ff66;z-index:8}
+#fortuneModal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;background:#020611d9;backdrop-filter:blur(10px)}
+.fortuneCard{width:min(420px,100%);border:1px solid #d6a85d88;border-radius:24px;padding:22px;background:radial-gradient(circle at 50% 0%,#49305b,#10172e 58%,#080e1d);box-shadow:0 25px 90px #000c;text-align:center}
+.fortuneIcon{font-size:48px;filter:drop-shadow(0 0 16px #e7bd6c88)}
+.fortuneCard h2{margin:6px 0;color:#f4d69b;letter-spacing:1.4px}
+.fortuneCard p{color:#e7e0d2;line-height:1.7;font-size:14px}
+.fortuneName{color:#68eaff;font-weight:900}
+.fortuneCard .small{color:#aab6ce}
+#fortuneOpen{grid-column:1/-1;background:linear-gradient(100deg,#59402c,#9b7139);border-color:#e7c17b;color:#fff4dc;font-size:12px}
+#fortuneClose{width:100%;margin-top:8px;background:#1a2944}
 #join{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 20%,#193b63dd,#050a17f5 70%);display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}
 .joinbox{width:min(440px,100%);max-height:94vh;overflow:auto;background:linear-gradient(155deg,#14294af5,#091326f5);border:1px solid #39e6ff77;border-radius:24px;padding:20px;text-align:center;box-shadow:0 24px 90px #000b}
 .joinbox h1{font-size:25px;letter-spacing:2px;margin:0 0 5px}.joinbox h1 span{color:var(--cyan)}
@@ -63,10 +72,22 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #405577;backgr
   <div class="panel"><div id="feed"><b>SİSTEM:</b> Arena hazır. Test olaylarını kullanarak oyunu dene.</div></div>
   <div class="panel" id="actions">
    <button id="comment">💬 YORUM</button><button id="like">❤️ BEĞENİ</button><button id="gift">🎁 HEDİYE</button><button id="joinbtn">➕ KATIL</button>
+   <button id="fortuneOpen">🔮 CANLI FAL BAK</button>
   </div>
  </div>
 </div>
 <div id="toast"></div>
+<div id="fortuneModal">
+ <div class="fortuneCard">
+  <div class="fortuneIcon">☕🔮</div>
+  <div class="small">SONER LIVE ARENA · EĞLENCE KÖŞESİ</div>
+  <h2>CANLI FALIN</h2>
+  <p><span class="fortuneName" id="fortuneUser">Misafir</span> için fincanın açılıyor...</p>
+  <p id="fortuneText">Güzel bir enerji seni bekliyor.</p>
+  <div class="small">Bu yorum eğlence amaçlı, rastgele oluşturulmuş bir fal metnidir; gerçek bir kehanet veya kesin gelecek bilgisi değildir.</div>
+  <button id="fortuneClose">KAPAT</button>
+ </div>
+</div>
 <div id="join"><div class="joinbox">
  <h1>SONER <span>LIVE ARENA</span></h1><p>İzleyicilerin yarıştığı canlı oyun arenası. İlk prototip: dokunmatik kontrol ve simüle edilmiş TikTok olayları.</p>
  <label class="fieldlabel" for="playername">OYUNCU ADIN</label>
@@ -140,6 +161,26 @@ function act(type,name=player){if(!active)reset();addPlayer(name);const p=player
  if(mode==='teams'||mode==='tug')red=Math.max(red,Math.floor(Math.random()*blue*.75));$('leadername').textContent=Object.entries(players).sort((a,b)=>b[1].score-a[1].score)[0]?.[0]||'Henüz yok';updateScore();
 }
 $('comment').onclick=()=>act('comment');$('like').onclick=()=>act('like');$('gift').onclick=()=>act('gift');$('joinbtn').onclick=()=>act('join');
+const fortuneTexts=[
+ "Yakın zamanda beklemediğin bir haber alabilirsin. Acele karar verme; önüne gelen seçenekleri sakince değerlendir.",
+ "Bir süredir ertelediğin bir konuşma gündeme gelebilir. Açık iletişim sana iyi gelebilir.",
+ "Önünde yeni bir başlangıç teması var. Küçük bir adım, düşündüğünden daha büyük bir motivasyon sağlayabilir.",
+ "Sosyal çevrenden biriyle keyifli bir buluşma veya güzel bir sohbet görünüyor. İnsanlara zaman ayır.",
+ "Emek verdiğin bir konuda ilerleme hissi yaşayabilirsin. Sabırlı ol ve hedefini küçük parçalara böl.",
+ "Kendine ayıracağın kısa bir mola zihnini toparlamana yardımcı olabilir. Bu hafta dinlenmeyi ihmal etme.",
+ "Yeni bir fikir veya davet ilgini çekebilir. Önce ayrıntıları öğren, sonra kararını ver.",
+ "Geçmişten kalan bir konuyu kapatıp önüne bakma zamanı olabilir. Kontrol edebildiğin şeylere odaklan."
+];
+function showFortune(name){
+ const who=(name||player||'Misafir').trim().slice(0,24);
+ $('fortuneUser').textContent='@'+who.replace(/^@/,'');
+ $('fortuneText').textContent=fortuneTexts[Math.floor(Math.random()*fortuneTexts.length)];
+ $('fortuneModal').style.display='flex';
+ say('<b>FAL KÖŞESİ:</b> @'+who+' için eğlence amaçlı fal açıldı.');
+}
+$('fortuneOpen').onclick=()=>showFortune(player);
+$('fortuneClose').onclick=()=>$('fortuneModal').style.display='none';
+$('fortuneModal').addEventListener('click',e=>{if(e.target===$('fortuneModal'))$('fortuneModal').style.display='none'});
 $('male').onclick=()=>{selectedGender='male';$('male').classList.add('selected');$('female').classList.remove('selected')};
 $('female').onclick=()=>{selectedGender='female';$('female').classList.add('selected');$('male').classList.remove('selected')};
 $('start').onclick=()=>{player=$('playername').value.trim()||'Misafir';scene.remove(hero);hero=makeDude(selectedGender,0x28dfff,0,3,1.15);$('join').style.display='none';addPlayer(player);say('<b>KARAKTER:</b> '+(selectedGender==='female'?'Kadın':'Erkek')+' seçildi.');reset();toast('ARENA BAŞLADI')};
