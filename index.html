@@ -139,6 +139,19 @@ h1{transform:translateZ(18px);text-shadow:0 3px 0 #8b4d14,0 6px 0 #49205f,0 12px
 /* Stream layout: TikTok already displays chat; give answer panel full width */
 .midgrid{grid-template-columns:1fr!important}
 .found-panel{width:100%;min-width:0}
+
+/* LIVING THRONE: floating motion, light sweep and orbiting royal sparks */
+.throne{transform-origin:50% 85%;animation:throneFloat 4.8s ease-in-out infinite,throneGlow 3.6s ease-in-out infinite;will-change:transform,box-shadow}
+@keyframes throneFloat{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-4px) rotate(-.35deg)}50%{transform:translateY(-7px) rotate(0deg)}75%{transform:translateY(-3px) rotate(.35deg)}}
+@keyframes throneGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
+.throne:after{content:"";position:absolute;z-index:0;top:-30%;left:-65%;width:42%;height:160%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#fff7c633,#fff9d477,#fff7c633,transparent);animation:throneSweep 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes throneSweep{0%,20%{left:-65%;opacity:0}35%{opacity:1}65%,100%{left:135%;opacity:0}}
+.throne .throneart{position:relative;z-index:1;transform-origin:50% 80%}
+.throne .avatar,.throne .champname,.throne .champpoints,.throne .champ-caption,.throne .champbadge{position:relative;z-index:1}
+.throne-sparkles{position:relative;z-index:1}
+.throne.occupied{animation:throneFloat 3.1s ease-in-out infinite,occupiedThrone 2.4s ease-in-out infinite,throneGlow 2s ease-in-out infinite}
+.throne.occupied:after{animation-duration:3.2s;background:linear-gradient(90deg,transparent,#fff8bf55,#fffbdca8,#fff8bf55,transparent)}
+@media(prefers-reduced-motion:reduce){.throne,.throne-rays,.throne:after,.throne .throneart,.throne-sparkles{animation:none!important;transition:none!important}}
 </style></head><body><main class="shell">
 <nav class="mode-switch" aria-label="Ekran modu"><a href="?mode=admin">YAYINCI PANELİ</a><a href="?mode=stream">TEMİZ YAYIN EKRANI</a></nav>
 <header class="top"><div><div class="brand">♛ BİLGİ TAHTI</div><div class="views">CANLI BİLGİ YARIŞMASI · KELİME AVI</div></div><div class="top-actions"><div class="views" id="viewCount">CANLI YAYIN</div><button id="streamVoiceStart" type="button" style="display:none" aria-label="Sunucu sesini başlat">🔊 SESİ BAŞLAT</button><button id="fullscreenToggle" type="button" aria-label="Tam ekran">⛶ TAM EKRAN</button></div></header>
