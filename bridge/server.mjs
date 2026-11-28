@@ -60,6 +60,10 @@ const server = http.createServer(async (req, res) => {
       connection.on(ControlEvent.CONNECTED, state => broadcast({ type: "status", connected: true, username, roomId: state.roomId }));
       connection.on(ControlEvent.DISCONNECTED, info => broadcast({ type: "status", connected: false, username, reason: info?.reason || "" }));
       connection.on(ControlEvent.ERROR, err => broadcast({ type: "error", message: String(err?.info || err?.exception || err) }));
+      connection.on(WebcastEvent.FOLLOW || "follow", data => {
+        const user = data.user?.uniqueId || data.user?.nickname || "izleyici";
+        broadcast({ type: "follow", user });
+      });
       connection.on(WebcastEvent.CHAT, data => {
         const user = data.user?.uniqueId || data.user?.nickname || "izleyici";
         const comment = String(data.comment || "").slice(0, 180);
