@@ -63,9 +63,45 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,8vw,46px);line-height:1;margin
 .admin-mode .mode-switch { display:flex; }
 .mode-switch{display:none;gap:8px;justify-content:center;margin:8px 0 12px;}
 .mode-switch a{display:inline-block;text-decoration:none;color:#fff;border:1px solid #9d65e8;background:linear-gradient(135deg,#48206e,#180d2b);border-radius:10px;padding:9px 12px;font-weight:800;font-size:12px;}
+/* 3D ROYAL ARENA VISUAL UPGRADE */
+body{background:radial-gradient(ellipse at 50% 4%,#7430a8 0,transparent 34%),radial-gradient(ellipse at 12% 48%,#31105d 0,transparent 42%),radial-gradient(ellipse at 88% 78%,#5b1a62 0,transparent 38%),#05020d;background-attachment:fixed}
+body:before{content:"";position:fixed;inset:-35%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent,#9b45ff18,transparent,#ffb84b12,transparent);filter:blur(45px);animation:arenaAurora 22s linear infinite}
+@keyframes arenaAurora{to{transform:rotate(360deg)}}
+.hero,.stage,.panel,.throne,.leader,.giftpanel,.likepanel,.vipboard{position:relative;transform-style:preserve-3d;backface-visibility:hidden}
+.hero{border-width:1px;background:linear-gradient(145deg,#4a1d70ed 0%,#211039f7 48%,#10081ffb 100%);box-shadow:0 18px 38px #0009,0 0 0 1px #d59aff30,inset 0 2px 0 #ffffff30,inset 0 -12px 24px #05020c99}
+.hero:after{height:130px;filter:blur(38px);opacity:.85}
+.crown{display:inline-block;transform:translateZ(24px);animation:crownHover 3.2s ease-in-out infinite;filter:drop-shadow(0 9px 5px #0009) drop-shadow(0 0 13px #ffc65b)}
+@keyframes crownHover{0%,100%{transform:translate3d(0,0,24px) rotateY(-7deg)}50%{transform:translate3d(0,-7px,32px) rotateY(7deg)}}
+h1{transform:translateZ(18px);text-shadow:0 3px 0 #8b4d14,0 6px 0 #49205f,0 12px 20px #000b,0 0 22px #ffba45}
+.mode{box-shadow:0 8px 0 #210c36,0 12px 22px #0008,inset 0 1px 0 #ffffff55,inset 0 -4px 8px #170725}
+.stat,.slot,.timer{box-shadow:0 8px 14px #0007,inset 0 1px 0 #ffffff25,inset 0 -5px 10px #05020c88}
+.stage{background:linear-gradient(155deg,#291344fa,#12091ffb 58%,#200d35);box-shadow:0 16px 30px #0009,0 0 26px #8b39db55,inset 0 2px 0 #ffffff26,inset 0 -10px 22px #05020c}
+.stage:after{content:"";position:absolute;inset:8px;border:1px solid #d7a2ff17;border-radius:15px;pointer-events:none;transform:translateZ(8px)}
+.question{text-shadow:0 3px 0 #35134d,0 8px 18px #000c;transform:translateZ(18px)}
+.slot{transform:translateZ(10px);border-color:#c18aff;background:linear-gradient(145deg,#46215f,#1a0d2b 65%,#10071b);box-shadow:0 7px 0 #10071d,0 12px 15px #0008,inset 0 1px 0 #ffffff35}
+.slot.found{transform:translateZ(16px);box-shadow:0 7px 0 #06331f,0 12px 22px #0009,0 0 22px #22ff8b80,inset 0 1px 0 #ffffff66}
+.timer{box-shadow:0 9px 0 #3b155c,0 15px 28px #000b,0 0 30px #bd5cffaa,inset 0 3px 9px #ffffff20,inset 0 -10px 18px #0009}
+.panel,.leader{background:linear-gradient(145deg,#2b1744,#120a20 72%);box-shadow:0 10px 20px #0008,inset 0 1px 0 #ffffff26,inset 0 -7px 15px #05020c88}
+.throne{box-shadow:0 12px 0 #4a2815,0 18px 25px #000b,0 0 24px #ffc45c66,inset 0 2px 0 #ffffff55}
+.throneart{filter:drop-shadow(0 8px 4px #000a) drop-shadow(0 0 14px #ffbd47);transform:translateZ(22px)}
+.avatar{box-shadow:0 7px 0 #24102d,0 12px 18px #0009,0 0 18px #ffc45b99,inset 0 2px 0 #ffffff66}
+.banner{box-shadow:0 7px 0 #21102f,0 12px 22px #0009,0 0 20px #ffb84b55,inset 0 2px 0 #ffffff45}
+.giftpanel,.likepanel{box-shadow:0 12px 24px #0009,0 0 24px #ffb84b33,inset 0 2px 0 #ffffff30,inset 0 -8px 18px #05020c88}
+.mile{box-shadow:0 5px 0 #10081b,0 9px 12px #0007,inset 0 1px 0 #ffffff25}
+.vipboard{box-shadow:0 8px 15px #0008,inset 0 1px 0 #ffffff20}
+.live{box-shadow:0 5px 0 #320b20,0 9px 16px #0008,inset 0 1px 0 #ffffff44}
+.stream-mode .shell{perspective:1100px}
+.stream-mode .hero,.stream-mode .stage,.stream-mode .panel,.stream-mode .throne,.stream-mode .leader,.stream-mode .giftpanel,.stream-mode .likepanel{animation:cardRise .8s cubic-bezier(.2,.8,.2,1) both}
+.stream-mode .stage{animation-delay:.08s}
+.stream-mode .midgrid{animation-delay:.14s}
+.stream-mode .lower{animation-delay:.2s}
+@keyframes cardRise{from{opacity:.65;transform:translateY(13px) rotateX(3deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+@media(hover:hover){.panel,.leader,.throne,.giftpanel,.likepanel{transition:transform .25s ease,box-shadow .25s ease}.panel:hover,.leader:hover,.throne:hover,.giftpanel:hover,.likepanel:hover{transform:translateY(-3px) rotateX(2deg);box-shadow:0 16px 28px #000b,0 0 24px #b45cff55,inset 0 1px 0 #ffffff35}}
+@media(prefers-reduced-motion:reduce){body:before,.crown,.stream-mode .hero,.stream-mode .stage,.stream-mode .panel,.stream-mode .throne,.stream-mode .leader,.stream-mode .giftpanel,.stream-mode .likepanel{animation:none!important}}
+
 </style></head><body><main class="shell">
 <nav class="mode-switch" aria-label="Ekran modu"><a href="?mode=admin">YAYINCI PANELİ</a><a href="?mode=stream">TEMİZ YAYIN EKRANI</a></nav>
-<header class="top"><div><div class="brand">♛ BİLGİ TAHTI</div><div class="views">CANLI BİLGİ YARIŞMASI · KELİME AVI</div></div><div style="text-align:right"><span class="live">● CANLI DEMO</span><div class="views" id="viewCount">4.782 katılımcı</div></div></header>
+<header class="top"><div><div class="brand">♛ BİLGİ TAHTI</div><div class="views">CANLI BİLGİ YARIŞMASI · KELİME AVI</div></div><div style="text-align:right"><div class="views" id="viewCount">4.782 katılımcı</div></div></header>
 <section class="hero"><div class="crown">♛</div><h1>BİLGİ TAHTI</h1><div class="sub">CANLI BİLGİ YARIŞMASI</div><div class="mode">✦ KELİME AVI ✦</div><div class="stats"><div class="stat"><b id="roundStat">03</b>TUR NUMARASI</div><div class="stat"><b id="foundStat">0 / 5</b>BULUNAN KELİME</div><div class="stat"><b id="prizeStat">0</b>TOPLAM OYUNCU PUANI</div></div></section>
 <section class="stage"><div class="round"><span id="roundLabel">TUR 3 / 10</span></div><div class="question" id="question">Türkiye'deki 5 büyük şehri yaz!</div><div class="hint" id="hint">Cevabını sohbete normal kelime olarak yaz. Cevaplar süre bitene kadar gizlidir.</div><div class="slots" id="slots"></div><div class="timerrow"><div class="timer"><label>CEVAP SÜRESİ</label><b id="timer">00:45</b></div></div><div class="timerbar"><i id="timerFill"></i></div><div class="prompt" id="prompt">💬 Yorumlara cevabını yaz · Her doğru kelime yeni kutuyu açar</div></section>
 <div class="midgrid"><section class="panel"><div class="paneltitle">💬 CANLI SOHBET</div><div id="chat"><div class="comment"><b>@caner:</b> Ankara</div><div class="comment"><b>@elif:</b> İzmir</div><div class="comment"><b>@mert:</b> İstanbul</div><div class="comment"><b>@zeynep:</b> Bursa</div></div><div class="locked" style="font-size:10px;margin-top:6px">Cevaplar tur bitene kadar gizli</div></section><section class="panel"><div class="paneltitle">✦ BULUNAN DOĞRU KELİMELER</div><div id="foundList"><div class="answerrow"><span class="word">İSTANBUL ✓</span><span class="user">@kadir</span><span class="pts">+100</span></div></div><div id="hiddenList"><div class="answerrow locked"><span class="word">? GİZLİ KELİME</span><span class="user">Henüz bulunmadı</span></div><div class="answerrow locked"><span class="word">? GİZLİ KELİME</span><span class="user">Henüz bulunmadı</span></div><div class="answerrow locked"><span class="word">? GİZLİ KELİME</span><span class="user">Henüz bulunmadı</span></div><div class="answerrow locked"><span class="word">? GİZLİ KELİME</span><span class="user">Henüz bulunmadı</span></div></div></section></div>
