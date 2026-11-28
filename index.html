@@ -273,7 +273,9 @@ function makeEasyQuestion(){
   const signature=category[0]+":"+answers.map(norm).sort().join("|");
   if(!usedEasyQuestions.has(signature)){
    usedEasyQuestions.add(signature);
-   return {q:"Kolay soru: "+category[0]+" isimlerinden 5 tane yaz!",answers};
+   const prompts=["Kolay soru: "+category[0]+" isimlerinden 5 tane yaz!","Hadi kolaydan gidelim: 5 tane "+category[0]+" yaz!","Bakalım kim hızlı: 5 farklı "+category[0]+" adı yaz!"];
+   const q=prompts[Math.floor(Math.random()*prompts.length)];
+   return {q,answers:pool};
   }
  }
  return {q:"Kolay soru: "+available[Math.floor(Math.random()*available.length)][0]+" isimlerinden 5 tane yaz!",answers:[...available[0][1]].sort(()=>Math.random()-.5).slice(0,5)};
