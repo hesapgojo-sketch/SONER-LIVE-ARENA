@@ -30,7 +30,8 @@ function json(req, res, status, body) {
   res.end(JSON.stringify(body));
 }
 const server = http.createServer(async (req, res) => {
-  if (req.method === "GET" && (req.url === "/" || req.url === "/index.html")) {
+  const pathname = new URL(req.url, `http://127.0.0.1:${PORT}`).pathname;
+  if (req.method === "GET" && (pathname === "/" || pathname === "/index.html")) {
     try { const html = await readFile(resolve(ROOT, "index.html")); res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }); return res.end(html); } catch { return json(req, res, 500, { error: "index.html bulunamadı" }); }
   }
   const origin = req.headers.origin || "";
