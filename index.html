@@ -60,6 +60,7 @@ body:not(.admin-mode) .voicepanel,
 body:not(.admin-mode) .controls,
 body:not(.admin-mode) .foot,
 body:not(.admin-mode) #streamVoiceStart { display:none !important; }
+.admin-mode #tiktokBridgePanel{display:block!important;position:relative;z-index:5;border:2px solid #e5b95d;background:linear-gradient(135deg,#39204f,#170d25);box-shadow:0 0 22px #d6a64b55;padding:14px;margin:12px 0 16px}.admin-mode #tiktokBridgePanel input{min-width:0;flex:1}.admin-mode #tiktokBridgePanel button{white-space:nowrap}
 /* PRIVATE PUBLISHER / CLEAN STREAM VIEW */
 .stream-mode .voicepanel:not(#tiktokBridgePanel),
 .stream-mode .controls,
@@ -178,6 +179,7 @@ h1{transform:translateZ(18px);text-shadow:0 3px 0 #8b4d14,0 6px 0 #49205f,0 12px
 @media(prefers-reduced-motion:reduce){.round-transition.show,.transition-orbit,.transition-crown,.transition-title,.transition-sparks{animation:none!important}.round-transition.show{opacity:1;visibility:visible}}
 </style></head><body><main class="shell">
 <nav class="mode-switch" aria-label="Ekran modu"><a href="?mode=admin">YAYINCI PANELİ</a><a href="?mode=stream">TEMİZ YAYIN EKRANI</a></nav>
+<section class="voicepanel" id="tiktokBridgePanel"><div class="voicehead"><strong>🔗 GERÇEK TIKTOK LIVE BAĞLANTISI</strong><span class="live" id="bridgeStatus">KÖPRÜ BEKLENİYOR</span></div><div class="voicehint">Termux köprüsünü telefonda çalıştır. Sonra kendi TikTok kullanıcı adını yazıp bağlan. Yorumlar cevap olarak işlenir; yorumlar sesli okunmaz.</div><div class="controlrow" style="margin-top:9px"><input id="tiktokUser" placeholder="TikTok kullanıcı adı (@ olmadan)" autocomplete="off"><button id="bridgeConnect">YAYINA BAĞLAN</button></div><div class="voicehint" id="bridgeHint">Bağlantı adresi: 127.0.0.1:8787 · Yalnızca bu telefondaki yerel köprüye bağlanır.</div></section>
 <header class="top"><div><div class="brand">♛ BİLGİ TAHTI</div><div class="views">CANLI BİLGİ YARIŞMASI · KELİME AVI</div></div><div class="top-actions"><div class="views" id="viewCount">CANLI YAYIN</div><button id="streamVoiceStart" type="button" style="display:none" aria-label="Sunucu sesini başlat">🔊 SESİ BAŞLAT</button><button id="fullscreenToggle" type="button" aria-label="Tam ekran">⛶ TAM EKRAN</button></div></header>
 <section class="hero"><div class="crown">♛</div><h1>BİLGİ TAHTI</h1><div class="sub">CANLI BİLGİ YARIŞMASI</div><div class="mode">✦ KELİME AVI ✦</div><div class="stats"><div class="stat"><b id="roundStat">01</b>TUR NUMARASI</div><div class="stat"><b id="foundStat">0 / 5</b>BULUNAN KELİME</div><div class="stat"><b id="prizeStat">0</b>TOPLAM OYUNCU PUANI</div></div></section>
 <div class="round-transition" id="roundTransition" aria-live="polite"><div class="transition-orbit"></div><div class="transition-crown">👑</div><div class="transition-kicker">BİLGİ TAHTI</div><div class="transition-title">YENİ TUR BAŞLIYOR</div><div class="transition-round" id="transitionRound">TUR 02</div><div class="transition-sparks">✦　✧　✦　✧　✦</div></div>
@@ -189,7 +191,7 @@ h1{transform:translateZ(18px);text-shadow:0 3px 0 #8b4d14,0 6px 0 #49205f,0 12px
 <section class="likepanel"><div class="liketop"><span>💗 YENİ SORU HEDEFİ</span><span id="likeCount">0 / 300</span></div><div class="likebar"><i id="likeFill"></i></div><div class="likefoot" id="likeMessage">Yeni soruyu açmak için topluca 300 beğeni gönderin!</div><div class="likefoot">Beğeniler birleşir, bütün izleyiciler birlikte ödül açar!</div></section>
 <section class="likepanel" id="followTargetPanel"><div class="liketop"><span>➕ TAKİPÇİ HEDEFİ</span><span id="followCount">0 / 10</span></div><div class="likefoot" id="followMessage">Her 10 yeni takipçi, yarışmaya bir ipucu kazandırır!</div></section>
 <section class="voicepanel"><div class="voicehead"><strong>🎙️ BİLGİ TAHTI · KADIN SUNUCU</strong><span class="live" id="voiceStatus">SES KAPALI</span></div><div class="voicehint" id="voiceHint">Doğal, enerjik kadın sunucu tonu · Komik ve dozunda anonslar. Başlatmak için bir kez ses düğmesine dokun.</div><div class="voicecontrols"><button id="voiceToggle">🔊 SUNUCU SESİNİ AÇ</button><button id="voiceMute">🔇 SUNUCU SESİNİ KAPAT</button></div></section>
-<section class="voicepanel" id="tiktokBridgePanel"><div class="voicehead"><strong>🔗 GERÇEK TIKTOK LIVE BAĞLANTISI</strong><span class="live" id="bridgeStatus">KÖPRÜ BEKLENİYOR</span></div><div class="voicehint">Termux köprüsünü telefonda çalıştır. Sonra kendi TikTok kullanıcı adını yazıp bağlan. Yorumlar cevap olarak işlenir; yorumlar sesli okunmaz.</div><div class="controlrow" style="margin-top:9px"><input id="tiktokUser" placeholder="TikTok kullanıcı adı (@ olmadan)" autocomplete="off"><button id="bridgeConnect">YAYINA BAĞLAN</button></div><div class="voicehint" id="bridgeHint">Bağlantı adresi: 127.0.0.1:8787 · Yalnızca bu telefondaki yerel köprüye bağlanır.</div></section>
+
 
 <div class="foot">BİLGİ TAHTI · KELİME AVI · CANLI YAYIN ARAYÜZÜ ÖNİZLEMESİ</div>
 </main>
