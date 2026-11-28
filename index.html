@@ -64,7 +64,7 @@ body:not(.admin-mode) #streamVoiceStart { display:none !important; }
 .stream-mode .voicepanel:not(#tiktokBridgePanel),
 .stream-mode .controls,
 .stream-mode .foot { display:none !important; }
-.stream-mode #tiktokBridgePanel { display:none !important; }
+html body.stream-mode #tiktokBridgePanel, html body.stream-mode #tiktokBridgePanel[hidden] { display:none !important; visibility:hidden !important; pointer-events:none !important; }
 .stream-mode .shell { max-width:600px; }
 .stream-mode .top .views#viewCount { display:none; }
 .mode-switch { display:flex; }
@@ -197,6 +197,7 @@ h1{transform:translateZ(18px);text-shadow:0 3px 0 #8b4d14,0 6px 0 #49205f,0 12px
 <script>
 const pageMode=new URLSearchParams(location.search).get("mode")==="stream"?"stream":"admin";
 document.body.classList.add(pageMode==="stream"?"stream-mode":"admin-mode");
+document.getElementById("tiktokBridgePanel").hidden=pageMode==="stream";
 const $=id=>document.getElementById(id);
 const questions=[
 {q:"Türkiye'nin 5 büyük şehrini yaz!",answers:["İstanbul","Ankara","İzmir","Bursa","Antalya"]},
