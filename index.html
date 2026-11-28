@@ -59,7 +59,13 @@ body:not(.admin-mode) .voicepanel,
 body:not(.admin-mode) .controls,
 body:not(.admin-mode) .foot,
 body:not(.admin-mode) #streamVoiceStart { display:none !important; }
-#tiktokBridgePanel{display:block!important;position:fixed!important;top:8px;left:8px;right:8px;width:auto;max-width:584px;margin:0 auto;z-index:3000;border:2px solid #e5b95d;background:linear-gradient(135deg,#39204f,#170d25);box-shadow:0 8px 28px #000d,0 0 22px #d6a64b88;padding:12px;border-radius:16px}#tiktokBridgePanel input{min-width:0;flex:1}#tiktokBridgePanel button{white-space:nowrap}#tiktokBridgePanel .voicehint{font-size:11px}#tiktokBridgePanel .controlrow{display:flex;gap:8px;flex-wrap:nowrap}
+/* RESTORED: publisher controls belong only to the admin layout */
+body:not(.admin-mode) #tiktokBridgePanel{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.admin-mode #tiktokBridgePanel{display:block;position:relative;width:auto;max-width:none;margin:12px 0 16px;z-index:5;border:2px solid #e5b95d;background:linear-gradient(135deg,#39204f,#170d25);box-shadow:0 0 22px #d6a64b55;padding:14px;border-radius:16px}
+.admin-mode #tiktokBridgePanel input{min-width:0;flex:1}
+.admin-mode #tiktokBridgePanel button{white-space:nowrap}
+.admin-mode #tiktokBridgePanel .voicehint{font-size:11px}
+.admin-mode #tiktokBridgePanel .controlrow{display:flex;gap:8px;flex-wrap:nowrap}
 /* PRIVATE PUBLISHER / CLEAN STREAM VIEW */
 .stream-mode .voicepanel:not(#tiktokBridgePanel),
 .stream-mode .controls,
@@ -197,7 +203,7 @@ h1{transform:translateZ(18px);text-shadow:0 3px 0 #8b4d14,0 6px 0 #49205f,0 12px
 <script>
 const pageMode=new URLSearchParams(location.search).get("mode")==="stream"?"stream":"admin";
 document.body.classList.add(pageMode==="stream"?"stream-mode":"admin-mode");
-const bridgePanel=document.getElementById("tiktokBridgePanel");if(bridgePanel){bridgePanel.hidden=pageMode==="stream";bridgePanel.style.setProperty("display",pageMode==="stream"?"none":"block","important");bridgePanel.style.setProperty("visibility",pageMode==="stream"?"hidden":"visible","important");}
+
 const $=id=>document.getElementById(id);
 const questions=[
 {q:"Türkiye'nin 5 büyük şehrini yaz!",answers:["İstanbul","Ankara","İzmir","Bursa","Antalya"]},
