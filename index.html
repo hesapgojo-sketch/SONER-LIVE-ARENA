@@ -406,7 +406,10 @@ document.addEventListener("fullscreenchange",()=>{$("fullscreenToggle").textCont
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestScreenWakeLock();else screenWakeLock=null;});
 
 $("bridgeConnect").onclick=connectTikTok;
+
+// Start the round clock before optional TikTok bridge/UI initialization.
+startTimer();
 startBridgeEvents();
 
-renderSlots();renderRanks();renderLikes();renderGift();startTimer();
+renderSlots();renderRanks();renderLikes();renderGift();
 </script></body></html>
