@@ -53,7 +53,18 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,8vw,46px);line-height:1;margin
 @keyframes phoenixPulse{from{transform:translateY(4px) scale(.92);filter:drop-shadow(0 0 8px #ff6a2c)}to{transform:translateY(-8px) scale(1.2);filter:drop-shadow(0 0 24px #ffb12c)}}
 .viptoast.show{opacity:1;transform:translate(-50%,-50%) scale(1);animation:vipStageEntrance .75s cubic-bezier(.16,1.4,.35,1) both}.viptoast strong{display:block;color:#ffe4a0;font: bold 25px Georgia,serif;letter-spacing:1px;text-shadow:0 0 12px #ffd47788}.viptoast span{display:block;color:#f3ddff;font-size:14px;line-height:1.45;margin-top:9px}@keyframes vipStageEntrance{0%{opacity:0;transform:translate(-50%,40vh) scale(.35) rotate(-8deg);filter:brightness(2.5)}65%{opacity:1;transform:translate(-50%,-54%) scale(1.08) rotate(2deg);filter:brightness(1.5)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0);filter:brightness(1)}}@keyframes vipCrownPulse{from{transform:translateY(4px) scale(.9);filter:drop-shadow(0 0 4px #ffd477)}to{transform:translateY(-5px) scale(1.12);filter:drop-shadow(0 0 18px #ffd477)}}.champbadge{margin-top:7px;border:1px solid #ffdc78;border-radius:20px;padding:5px;color:#ffe4a0;font-size:10px;font-weight:1000;background:#4b2b1455}.championFx{animation:championFlash 1.2s ease 2}@keyframes championFlash{50%{filter:brightness(1.9);box-shadow:0 0 35px #ffd477}}
 .voicepanel{margin-top:11px;border:1px solid #9b71cf;border-radius:15px;padding:11px;background:linear-gradient(130deg,#211137,#10091c);box-shadow:0 0 18px #9b55d833}.voicehead{display:flex;justify-content:space-between;align-items:center;gap:8px}.voicehead strong{font-size:12px;color:#ffe1a0}.voicecontrols{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.voicecontrols button{flex:1;min-width:105px;font-size:11px}.voicehint{font-size:10px;line-height:1.5;color:#cbb9df;margin-top:8px}.voiceon{border-color:#55ffad!important;box-shadow:0 0 15px #55ffad55!important}
+
+/* PRIVATE PUBLISHER / CLEAN STREAM VIEW */
+.stream-mode .voicepanel,
+.stream-mode .controls,
+.stream-mode .foot { display:none !important; }
+.stream-mode .shell { max-width:600px; }
+.stream-mode .top .views#viewCount { display:none; }
+.admin-mode .mode-switch { display:flex; }
+.mode-switch{display:none;gap:8px;justify-content:center;margin:8px 0 12px;}
+.mode-switch a{display:inline-block;text-decoration:none;color:#fff;border:1px solid #9d65e8;background:linear-gradient(135deg,#48206e,#180d2b);border-radius:10px;padding:9px 12px;font-weight:800;font-size:12px;}
 </style></head><body><main class="shell">
+<nav class="mode-switch" aria-label="Ekran modu"><a href="?mode=admin">YAYINCI PANELİ</a><a href="?mode=stream">TEMİZ YAYIN EKRANI</a></nav>
 <header class="top"><div><div class="brand">♛ BİLGİ TAHTI</div><div class="views">CANLI BİLGİ YARIŞMASI · KELİME AVI</div></div><div style="text-align:right"><span class="live">● CANLI DEMO</span><div class="views" id="viewCount">4.782 katılımcı</div></div></header>
 <section class="hero"><div class="crown">♛</div><h1>BİLGİ TAHTI</h1><div class="sub">CANLI BİLGİ YARIŞMASI</div><div class="mode">✦ KELİME AVI ✦</div><div class="stats"><div class="stat"><b id="roundStat">03</b>TUR NUMARASI</div><div class="stat"><b id="foundStat">0 / 5</b>BULUNAN KELİME</div><div class="stat"><b id="prizeStat">0</b>TOPLAM OYUNCU PUANI</div></div></section>
 <section class="stage"><div class="round"><span id="roundLabel">TUR 3 / 10</span></div><div class="question" id="question">Türkiye'deki 5 büyük şehri yaz!</div><div class="hint" id="hint">Cevabını sohbete normal kelime olarak yaz. Cevaplar süre bitene kadar gizlidir.</div><div class="slots" id="slots"></div><div class="timerrow"><div class="timer"><label>CEVAP SÜRESİ</label><b id="timer">00:45</b></div></div><div class="timerbar"><i id="timerFill"></i></div><div class="prompt" id="prompt">💬 Yorumlara cevabını yaz · Her doğru kelime yeni kutuyu açar</div></section>
@@ -68,6 +79,8 @@ h1{font-family:Georgia,serif;font-size:clamp(30px,8vw,46px);line-height:1;margin
 <div class="foot">BİLGİ TAHTI · KELİME AVI · CANLI YAYIN ARAYÜZÜ ÖNİZLEMESİ</div>
 </main>
 <script>
+const pageMode=new URLSearchParams(location.search).get("mode")==="stream"?"stream":"admin";
+document.body.classList.add(pageMode==="stream"?"stream-mode":"admin-mode");
 const $=id=>document.getElementById(id);
 const questions=[
 {q:"Türkiye'nin 5 büyük şehrini yaz!",answers:["İstanbul","Ankara","İzmir","Bursa","Antalya"]},
