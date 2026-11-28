@@ -181,6 +181,7 @@ h1{transform:translateZ(18px);text-shadow:0 3px 0 #8b4d14,0 6px 0 #49205f,0 12px
 <div class="banner" id="bottomBanner">👑 KALAN KELİMELERİ BUL, TAHTA YÜKSEL!</div>
 <section class="giftpanel"><div class="liketop"><span>👑 KRALİYET VIP HEDİYELERİ</span><span id="giftStatus">0 VIP DESTEKÇİ</span></div><div class="gifttext" id="giftMessage" style="margin-top:8px">Hediye atan kişi kendi VIP unvanını, özel sahne efektini ve destekçi sıralamasındaki yerini kazanır. Hediye oyun puanı vermez.</div><div class="milestones" style="margin-top:10px"><div class="mile"><b>🌟 IŞIK</b>VIP destekçi</div><div class="mile"><b>🛡️ MUHAFIZ</b>Özel unvan</div><div class="mile"><b>🔥 ANKA</b>Görkemli giriş</div></div><div class="vipboard"><div class="paneltitle">💎 KRALİYET DESTEKÇİLERİ</div><div id="vipLeaderboard"><div class="locked">Henüz hediye gönderilmedi</div></div></div></section><div class="viptoast" id="vipToast"><strong id="vipToastTitle"></strong><span id="vipToastText"></span></div>
 <section class="likepanel"><div class="liketop"><span>💗 YENİ SORU HEDEFİ</span><span id="likeCount">0 / 200</span></div><div class="likebar"><i id="likeFill"></i></div><div class="likefoot" id="likeMessage">Yeni soruyu açmak için topluca 200 beğeni gönderin!</div><div class="likefoot">Beğeniler birleşir, bütün izleyiciler birlikte ödül açar!</div></section>
+<section class="likepanel"><div class="liketop"><span>➕ TAKİPÇİ HEDEFİ</span><span id="followCount">0 / 10</span></div><div class="likefoot" id="followMessage">Her 10 yeni takipçi, yarışmaya bir ipucu kazandırır!</div></section>
 <section class="voicepanel"><div class="voicehead"><strong>🎙️ BİLGİ TAHTI · KADIN SUNUCU</strong><span class="live" id="voiceStatus">SES KAPALI</span></div><div class="voicehint" id="voiceHint">Doğal, enerjik kadın sunucu tonu · Komik ve dozunda anonslar. Başlatmak için bir kez ses düğmesine dokun.</div><div class="voicecontrols"><button id="voiceToggle">🔊 SUNUCU SESİNİ AÇ</button><button id="voiceMute">🔇 SUNUCU SESİNİ KAPAT</button></div></section>
 <section class="voicepanel" id="tiktokBridgePanel"><div class="voicehead"><strong>🔗 GERÇEK TIKTOK LIVE BAĞLANTISI</strong><span class="live" id="bridgeStatus">KÖPRÜ BEKLENİYOR</span></div><div class="voicehint">Termux köprüsünü telefonda çalıştır. Sonra kendi TikTok kullanıcı adını yazıp bağlan. Yorumlar cevap olarak işlenir; yorumlar sesli okunmaz.</div><div class="controlrow" style="margin-top:9px"><input id="tiktokUser" placeholder="TikTok kullanıcı adı (@ olmadan)" autocomplete="off"><button id="bridgeConnect">YAYINA BAĞLAN</button></div><div class="voicehint" id="bridgeHint">Bağlantı adresi: 127.0.0.1:8787 · Yalnızca bu telefondaki yerel köprüye bağlanır.</div></section>
 
@@ -213,6 +214,7 @@ const questions=[
 {q:"5 uzay terimi yaz!",answers:["Yıldız","Gezegen","Galaksi","Asteroit","Kuyruklu yıldız","Uydu"]}
 ];
 let likes=0,roundNo=1,likeUnlocked=false,nextRoundTimer=null,likeRewards={hint:false,time:false,bonus:false};
+const LIKE_TARGET=300;let followCount=0,followedUsers=new Set(),followHintCount=0,queuedGiftLevel=0,queuedGiftFormat=0;
 let qi=0,seconds=45,active=true,found={},scores={},roundScores={},avatars={},supporters={},championBadge={},timerId;
 let voiceEnabled=false,voiceList=[],selectedVoice=null,lastQuipAt=0,saidMidRound=false,saidFinalCountdown=false;
 const norm=s=>String(s||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9 ]/g,"").trim().replace(/\s+/g," ");
@@ -229,10 +231,22 @@ function announceQuestion(){speak("Yeni soru geliyor! "+questions[qi].q+" Cevapl
 function celebrate(user,answer,points){speak("Muhteşem! Doğru cevap! Tebrikler "+user+"! "+answer+". "+points+" puan kazandın!",true);const throne=$("champName").textContent==="@"+user;$("throneBox").classList.toggle("crowned",throne);const layer=document.createElement("div");layer.className="firework-layer";document.body.appendChild(layer);for(let k=0;k<48;k++){const s=document.createElement("i");s.className="spark";s.style.left=(12+Math.random()*76)+"%";s.style.top=(18+Math.random()*45)+"%";s.style.setProperty("--dx",((Math.random()-.5)*260)+"px");s.style.setProperty("--dy",((Math.random()-.5)*260)+"px");s.style.setProperty("--spark",["#ffd477","#ff55d8","#9b5cff","#64ffb0"][k%4]);layer.appendChild(s);}setTimeout(()=>layer.remove(),1450);if(throne){$("bottomBanner").textContent="👑 TAHTINI KORUDU! @"+user+" +"+points+" PUAN";}}
 const giftTiers=[{min:1,name:"KRALİYET IŞIĞI",badge:"🌟 VIP DESTEKÇİ",effect:"Altın isim parıltısı ve VIP rozeti."},{min:100,name:"ALTIN MUHAFIZ",badge:"🛡️ TAHT MUHAFIZI",effect:"Özel unvan ve kişisel sahne girişi."},{min:500,name:"ANKA'NIN GÜCÜ",badge:"🔥 ANKA DESTEKÇİSİ",effect:"Anka alevleri ve büyük ekran animasyonu."},{min:1000,name:"TAHTIN VARİSİ",badge:"👑 TAHTIN VARİSİ",effect:"Efsanevi taht animasyonu ve yayın boyu VIP unvanı."}];
 function renderGift(){const arr=Object.entries(supporters).sort((a,b)=>b[1].coins-a[1].coins);$("vipLeaderboard").innerHTML=arr.length?arr.slice(0,5).map(([u,d],i)=>'<div class="viprow"><span>'+["💎","🥇","🥈","🥉","✦"][i]+'</span><b>@'+u+'</b><em>'+d.tier.badge+'</em></div>').join(""):'<div class="locked">Henüz hediye gönderilmedi</div>';$("giftStatus").textContent=arr.length+" VIP DESTEKÇİ"}
-function addGift(user,coinValue,giftName){user=String(user||"izleyici").replace(/^@/,"");const coins=Math.max(0,Number(coinValue)||0);if(!coins)return;const total=(supporters[user]?.coins||0)+coins;const tier=[...giftTiers].reverse().find(t=>total>=t.min);if(!tier)return;supporters[user]={coins:total,tier};$("giftMessage").textContent="@"+user+" artık "+tier.badge+" unvanına sahip. Ayrıcalık yalnızca kendisine ait; yarışma puanları etkilenmez.";speak("Tahtımıza özel bir destek geldi! "+user+", "+tier.name+" unvanını kazandı. Görkemli desteğin için teşekkürler!",true);const toast=$("vipToast");toast.classList.remove("tier-light","tier-guard","tier-phoenix");toast.classList.add(tier.min>=500?"tier-phoenix":tier.min>=100?"tier-guard":"tier-light");$("vipToastTitle").textContent=tier.name;$("vipToastText").textContent="@"+user+" · "+String(giftName||"Hediye")+" gönderdi · "+tier.effect;$("vipToast").classList.add("show");$("throneBox").classList.add("championFx");setTimeout(()=>$("vipToast").classList.remove("show"),4200);setTimeout(()=>$("throneBox").classList.remove("championFx"),2500);const layer=document.createElement("div");layer.className="firework-layer";document.body.appendChild(layer);for(let k=0;k<60;k++){const p=document.createElement("i");p.className="spark";p.style.left=(8+Math.random()*84)+"%";p.style.top=(12+Math.random()*48)+"%";p.style.setProperty("--dx",((Math.random()-.5)*330)+"px");p.style.setProperty("--dy",((Math.random()-.5)*330)+"px");p.style.setProperty("--spark",["#ffd477","#ff55d8","#9b5cff","#64ffb0"][k%4]);layer.appendChild(p)}setTimeout(()=>layer.remove(),1500);renderGift()}
+function addGift(user,coinValue,giftName){user=String(user||"izleyici").replace(/^@/,"");const coins=Math.max(0,Number(coinValue)||0);if(!coins)return;queuedGiftLevel=Math.max(queuedGiftLevel,coins>=100?2:1);queuedGiftFormat++;$("giftMessage").textContent="Hediye etkisi aktif! Sonraki turda soru türü/zorluğu değişecek. "+(queuedGiftLevel>=2?"ZOR TUR SIRADA!":"Yeni soru formatı sırada.");const total=(supporters[user]?.coins||0)+coins;const tier=[...giftTiers].reverse().find(t=>total>=t.min);if(!tier)return;supporters[user]={coins:total,tier};$("giftMessage").textContent="@"+user+" artık "+tier.badge+" unvanına sahip. Ayrıcalık yalnızca kendisine ait; yarışma puanları etkilenmez.";speak("Tahtımıza özel bir destek geldi! "+user+", "+tier.name+" unvanını kazandı. Görkemli desteğin için teşekkürler!",true);const toast=$("vipToast");toast.classList.remove("tier-light","tier-guard","tier-phoenix");toast.classList.add(tier.min>=500?"tier-phoenix":tier.min>=100?"tier-guard":"tier-light");$("vipToastTitle").textContent=tier.name;$("vipToastText").textContent="@"+user+" · "+String(giftName||"Hediye")+" gönderdi · "+tier.effect;$("vipToast").classList.add("show");$("throneBox").classList.add("championFx");setTimeout(()=>$("vipToast").classList.remove("show"),4200);setTimeout(()=>$("throneBox").classList.remove("championFx"),2500);const layer=document.createElement("div");layer.className="firework-layer";document.body.appendChild(layer);for(let k=0;k<60;k++){const p=document.createElement("i");p.className="spark";p.style.left=(8+Math.random()*84)+"%";p.style.top=(12+Math.random()*48)+"%";p.style.setProperty("--dx",((Math.random()-.5)*330)+"px");p.style.setProperty("--dy",((Math.random()-.5)*330)+"px");p.style.setProperty("--spark",["#ffd477","#ff55d8","#9b5cff","#64ffb0"][k%4]);layer.appendChild(p)}setTimeout(()=>layer.remove(),1500);renderGift()}
 window.BILGI_TAHTI_GIFT=addGift;
-function renderLikes(){const n=Math.min(likes,200);$("likeCount").textContent=likes.toLocaleString("tr-TR")+" / 200";$("likeFill").style.width=(n/200*100)+"%";$("likeMessage").textContent=likeUnlocked?"HEDEF TAMAMLANDI! Yeni soru açılıyor...":"Yeni soruyu açmak için topluca "+Math.max(0,200-likes)+" beğeni daha gerekli.";}
-function addLikes(n){if(likeUnlocked)return;likes+=Math.max(0,Number(n)||0);if(likes>=200){likes=200;likeUnlocked=true;renderLikes();if(active){speak("İki yüz beğeni tamamlandı! Harika! Mevcut soruyu tamamlayın; yeni soru tur bitince açılacak.",true);$("bottomBanner").textContent="💗 200 BEĞENİ TAMAM · BU SORU BİTMEDEN YENİ SORU AÇILMAZ!";}else{scheduleNextRound();}return;}renderLikes();}
+function addFollow(user){
+ user=String(user||"izleyici").replace(/^@/,"").trim();
+ if(!user||followedUsers.has(user))return;
+ followedUsers.add(user);followCount++;
+ const remaining=10-(followCount%10||10);
+ $("followCount").textContent=followCount+" / 10";
+ $("followMessage").textContent=followCount%10===0?"TAKİPÇİ ÖDÜLÜ AÇILDI! Bir cevap için ipucu kazandınız.": "Sonraki ipucu için "+remaining+" yeni takipçi gerekli.";
+ if(followCount%10===0){
+  const hidden=questions[qi].answers.filter(a=>!found[norm(a)]);
+  if(hidden.length){const answer=hidden[0];$("hint").textContent="⭐ TAKİPÇİ ÖDÜLÜ: Kalan cevaplardan biri “"+answer.charAt(0).toLocaleUpperCase("tr-TR")+"” harfiyle başlıyor!";speak("Takipçi hedefi tamamlandı! Bir cevabın ilk harfini açıyorum.",true);}
+ }
+}
+function renderLikes(){const n=Math.min(likes,LIKE_TARGET);$("likeCount").textContent=likes.toLocaleString("tr-TR")+" / "+LIKE_TARGET;$("likeFill").style.width=(n/LIKE_TARGET*100)+"%";$("likeMessage").textContent=likeUnlocked?"HEDEF TAMAMLANDI! Yeni soru açılıyor...":"Yeni soruyu açmak için topluca "+Math.max(0,LIKE_TARGET-likes)+" beğeni daha gerekli.";}
+function addLikes(n){if(likeUnlocked)return;likes+=Math.max(0,Number(n)||0);if(likes>=LIKE_TARGET){likes=LIKE_TARGET;likeUnlocked=true;renderLikes();if(active){speak("Üç yüz beğeni tamamlandı! Harika! Mevcut soruyu tamamlayın; yeni soru tur bitince açılacak.",true);$("bottomBanner").textContent="💗 300 BEĞENİ TAMAM · BU SORU BİTMEDEN YENİ SORU AÇILMAZ!";}else{scheduleNextRound();}return;}renderLikes();}
 window.BILGI_TAHTI_LIKE=addLikes;
 function renderSlots(){const q=questions[qi];$("slots").innerHTML=q.answers.slice(0,5).map((a,i)=>{const f=found[norm(a)];return '<div class="slot '+(f?'found':'')+'">'+(f?a.toLocaleUpperCase("tr-TR")+'<small>@'+f.user+'</small>':'<span>✦ ? ✦</span>')+'</div>'}).join("");$("foundStat").textContent=Object.keys(found).length+" / "+Math.min(5,q.answers.length);$("roundStat").textContent=String(roundNo).padStart(2,"0");$("prizeStat").textContent=Object.values(scores).reduce((sum,p)=>sum+p,0).toLocaleString("tr-TR");$("roundLabel").textContent="TUR "+roundNo+" · SINIRSIZ";$("foundList").innerHTML=Object.values(found).map(f=>'<div class="answerrow"><span class="word">'+f.answer.toLocaleUpperCase("tr-TR")+' ✓</span><span class="user">@'+f.user+'</span><span class="pts">+'+f.points+'</span></div>').join("")||'<div class="locked">Henüz kelime bulunmadı</div>';$("hiddenList").innerHTML=q.answers.filter(a=>!found[norm(a)]).slice(0,5).map(()=>'<div class="answerrow locked"><span class="word">? GİZLİ KELİME</span><span class="user">Henüz bulunmadı</span></div>').join("");}
 function renderRanks(){const arr=Object.entries(scores).sort((a,b)=>b[1]-a[1]);$("leaderboard").innerHTML=arr.slice(0,5).map(([n,p],i)=>'<div class="rank"><span class="medal">'+(["🥇","🥈","🥉","4","5"][i])+'</span><span class="rankname">@'+n+(championBadge[n]?" ♛":"")+'</span><span class="rankpts">'+p+' P</span></div>').join("")||'<div class="locked">Henüz puan kazanan yok</div>';const rr=Object.entries(roundScores).sort((a,b)=>b[1]-a[1]);const throne=$("throneBox");if(rr[0]){const winner=rr[0][0];throne.classList.add("occupied");throne.classList.remove("throne-empty");$("champName").textContent="@"+winner;$("champPoints").textContent=rr[0][1].toLocaleString("tr-TR")+" PUAN · TUR LİDERİ";$("champAvatar").textContent=(winner.replace(/^@/,"").trim().charAt(0)||"♛").toLocaleUpperCase("tr-TR");$("champCaption").textContent="♛ TAHTIN ŞU ANKİ SAHİBİ ♛";$("champReward").textContent="👑 TAHT SAHİBİ · LİDERLİĞİNİ KORU!";}else{throne.classList.remove("occupied");throne.classList.add("throne-empty");$("champName").textContent="TAHT SAHİBİ BEKLENİYOR";$("champPoints").textContent="İlk doğru cevabı veren oyuncu tahtı kazanacak";$("champAvatar").textContent="?";$("champCaption").textContent="TURUN LİDERİ";$("champReward").textContent="✦ TAHT İÇİN YARIŞ BAŞLADI ✦";}}
@@ -265,17 +279,31 @@ const easyCategories=[
 const usedEasyQuestions=new Set();
 function makeEasyQuestion(){
  const available=easyCategories.filter(c=>c[1].length>=5);
+ const giftLevel=queuedGiftLevel;const format=queuedGiftFormat;queuedGiftLevel=0;queuedGiftFormat=0;
  for(let attempt=0;attempt<80;attempt++){
   const category=available[Math.floor(Math.random()*available.length)];
   const pool=[...new Set(category[1])];
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-  const answers=pool.slice(0,5);
+  let answers=pool.slice(0,5);
   const signature=category[0]+":"+answers.map(norm).sort().join("|");
   if(!usedEasyQuestions.has(signature)){
    usedEasyQuestions.add(signature);
-   const prompts=["Kolay soru: "+category[0]+" isimlerinden 5 tane yaz!","Hadi kolaydan gidelim: 5 tane "+category[0]+" yaz!","Bakalım kim hızlı: 5 farklı "+category[0]+" adı yaz!"];
-   const q=prompts[Math.floor(Math.random()*prompts.length)];
-   return {q,answers:pool};
+   let q;
+   if(giftLevel>=2){
+    const letters=[..."AEKMS"];
+    const all=available.flatMap(c=>c[1]);
+    const letter=letters.find(ch=>all.filter(w=>norm(w).startsWith(norm(ch))).length>=5)||"A";
+    answers=[...new Set(all.filter(w=>norm(w).startsWith(norm(letter))))];
+    q="HEDİYEYLE ZORLAŞTI! "+letter+" harfiyle başlayan 5 farklı kelime yaz!";
+   }else if(giftLevel===1){
+    q="HEDİYE TURU! "+category[0]+" kategorisinden 5 farklı örneği hızlıca yaz!";
+   }else if(format%2===1){
+    q="SÜRATLİ TUR: 5 farklı "+category[0]+" adı yaz!";
+   }else{
+    const prompts=["Kolay soru: "+category[0]+" isimlerinden 5 tane yaz!","Hadi kolaydan gidelim: 5 tane "+category[0]+" yaz!","Bakalım kim hızlı: 5 farklı "+category[0]+" adı yaz!"];
+    q=prompts[Math.floor(Math.random()*prompts.length)];
+   }
+   return {q,answers};
   }
  }
  return {q:"Kolay soru: "+available[Math.floor(Math.random()*available.length)][0]+" isimlerinden 5 tane yaz!",answers:[...available[0][1]].sort(()=>Math.random()-.5).slice(0,5)};
@@ -294,6 +322,7 @@ function startBridgeEvents(){
   if(d.type==="chat" && d.comment){submitAnswer(d.user||"izleyici",d.comment);}
   if(d.type==="like" && d.count>0){addLikes(d.count);}
   if(d.type==="gift"){addGift(d.user,d.coins,d.name);}
+  if(d.type==="follow"){addFollow(d.user);}
  };
  bridgeEvents.onerror=()=>bridgeStatus("KÖPRÜYE ULAŞILAMIYOR");
 }
