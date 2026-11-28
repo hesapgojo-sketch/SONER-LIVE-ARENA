@@ -218,11 +218,63 @@ const LIKE_TARGET=300;let followCount=0,followedUsers=new Set(),followHintCount=
 let qi=0,seconds=45,active=true,found={},scores={},roundScores={},avatars={},supporters={},championBadge={},timerId;
 let voiceEnabled=false,voiceList=[],selectedVoice=null,lastQuipAt=0,saidMidRound=false,saidFinalCountdown=false;
 const norm=s=>String(s||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9 ]/g,"").trim().replace(/\s+/g," ");
-function speak(text,priority=false){if(!voiceEnabled||!("speechSynthesis" in window))return;try{if(priority)window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=.96;u.pitch=1.04;u.volume=1;if(selectedVoice)u.voice=selectedVoice;window.speechSynthesis.speak(u);}catch(e){$("voiceHint").textContent="Bu tarayıcıda seslendirme başlatılamadı.";}}
+
+/* ORIGINAL BILGI TAHTI QUIZ MUSIC: synthesized locally with Web Audio */
+let quizAudio=null,quizMusicGain=null,quizMusicTimer=null,quizMusicStep=0,quizSpeechCount=0;
+function setQuizMusicLevel(){
+ if(!quizMusicGain||!quizAudio)return;
+ const target=quizSpeechCount>0?0.018:0.075;
+ quizMusicGain.gain.setTargetAtTime(target,quizAudio.currentTime,0.22);
+}
+function quizTone(freq,start,duration,type,peak){
+ const osc=quizAudio.createOscillator(),gain=quizAudio.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,start);
+ gain.gain.setValueAtTime(0.0001,start);
+ gain.gain.exponentialRampToValueAtTime(Math.max(0.0002,peak),start+0.025);
+ gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+ osc.connect(gain);gain.connect(quizMusicGain);
+ osc.start(start);osc.stop(start+duration+0.04);
+}
+function quizMusicTick(){
+ if(!quizAudio||quizAudio.state!=="running")return;
+ const bpm=104,beat=60/bpm,step=quizMusicStep%32,bar=Math.floor(step/8);
+ const roots=[130.81,110,87.31,98]; // C3, A2, F2, G2
+ const root=roots[bar];
+ const t=quizAudio.currentTime+0.035;
+ if(step%8===0){
+  [root,root*1.25,root*1.5].forEach((f,i)=>quizTone(f,t,beat*3.7,"sine",i===0?0.10:0.035));
+  quizTone(root/2,t,beat*1.4,"triangle",0.10);
+ }
+ if(step%2===0){
+  const notes=[[261.63,329.63,392,493.88,392,329.63,293.66,329.63],
+               [220,261.63,329.63,440,392,329.63,293.66,261.63],
+               [174.61,220,261.63,349.23,329.63,261.63,220,261.63],
+               [196,246.94,293.66,392,349.23,293.66,246.94,293.66]][bar];
+  quizTone(notes[(step/2)%8],t,beat*0.62,"sine",0.032);
+ }
+ if(step%4===2)quizTone(root*2,t,beat*0.24,"triangle",0.018);
+ quizMusicStep++;
+}
+async function startQuizMusic(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!quizAudio){quizAudio=new AC();quizMusicGain=quizAudio.createGain();quizMusicGain.gain.value=0.075;quizMusicGain.connect(quizAudio.destination);}
+  await quizAudio.resume();
+  if(quizMusicTimer===null){quizMusicStep=0;quizMusicTick();quizMusicTimer=setInterval(quizMusicTick,60000/104/2*1000);}
+  setQuizMusicLevel();
+  const hint=$("voiceHint");if(hint)hint.textContent="YARIŞMA MÜZİĞİ AÇIK · Sunucu konuşurken otomatik kısılır.";
+ }catch(e){const hint=$("voiceHint");if(hint)hint.textContent="Müzik başlatılamadı: "+e.message;}
+}
+function stopQuizMusic(){
+ if(quizMusicTimer!==null){clearInterval(quizMusicTimer);quizMusicTimer=null;}
+ if(quizAudio)quizAudio.suspend();
+}
+
+function speak(text,priority=false){if(!voiceEnabled||!("speechSynthesis" in window))return;try{if(priority)window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=.96;u.pitch=1.04;u.volume=1;if(selectedVoice)u.voice=selectedVoice;u.onstart=()=>{quizSpeechCount++;setQuizMusicLevel();};u.onend=u.onerror=()=>{quizSpeechCount=Math.max(0,quizSpeechCount-1);setQuizMusicLevel();};window.speechSynthesis.speak(u);}catch(e){$("voiceHint").textContent="Bu tarayıcıda seslendirme başlatılamadı.";}}
 function loadVoices(){if(!("speechSynthesis" in window))return;voiceList=window.speechSynthesis.getVoices();const tr=voiceList.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("tr"));selectedVoice=tr.find(v=>/female|kadın|woman|female|seda|yelda|filiz|defne|zeynep|emel/i.test(v.name))||tr[0]||null;if(!selectedVoice)$("voiceHint").textContent="Bu cihazda Türkçe ses bulunamadı. Tarayıcıya Türkçe konuşma sesi yüklenmesi gerekebilir.";}
 if("speechSynthesis" in window){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices;}
-function enableVoice(){if(!("speechSynthesis" in window)){$("voiceHint").textContent="Bu tarayıcı Web Speech seslendirmesini desteklemiyor.";return;}voiceEnabled=true;loadVoices();$("voiceStatus").textContent="SES AÇIK";$("voiceStatus").style.background="#145b3c";$("voiceToggle").textContent="🔊 SES AÇIK";$("voiceToggle").classList.add("voiceon");speak("Bilgi Tahtı yayına hazır! Kemerlerinizi bağlayın, kelime avı başlıyor.",true);speak("İlk soru: "+questions[qi].q+" Cevaplarınızı yorumlara yazın. Süreniz kırk beş saniye!",false);}
-function disableVoice(){voiceEnabled=false;if("speechSynthesis" in window)window.speechSynthesis.cancel();$("voiceStatus").textContent="SES KAPALI";$("voiceStatus").style.background="#64152c";$("voiceToggle").textContent="🔊 SESİ ETKİNLEŞTİR";$("voiceToggle").classList.remove("voiceon");}
+function enableVoice(){if(!("speechSynthesis" in window)){$("voiceHint").textContent="Bu tarayıcı Web Speech seslendirmesini desteklemiyor.";return;}startQuizMusic();voiceEnabled=true;loadVoices();$("voiceStatus").textContent="SES AÇIK";$("voiceStatus").style.background="#145b3c";$("voiceToggle").textContent="🔊 SES AÇIK";$("voiceToggle").classList.add("voiceon");speak("Bilgi Tahtı yayına hazır! Kemerlerinizi bağlayın, kelime avı başlıyor.",true);speak("İlk soru: "+questions[qi].q+" Cevaplarınızı yorumlara yazın. Süreniz kırk beş saniye!",false);}
+function disableVoice(){voiceEnabled=false;stopQuizMusic();quizSpeechCount=0;if("speechSynthesis" in window)window.speechSynthesis.cancel();$("voiceStatus").textContent="SES KAPALI";$("voiceStatus").style.background="#64152c";$("voiceToggle").textContent="🔊 SESİ ETKİNLEŞTİR";$("voiceToggle").classList.remove("voiceon");}
 $("voiceToggle").onclick=()=>voiceEnabled?disableVoice():enableVoice();
 $("streamVoiceStart").onclick=()=>{enableVoice();$("streamVoiceStart").style.display="none";};
 $("voiceMute").onclick=disableVoice;
