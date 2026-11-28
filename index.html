@@ -197,7 +197,7 @@ h1{transform:translateZ(18px);text-shadow:0 3px 0 #8b4d14,0 6px 0 #49205f,0 12px
 <script>
 const pageMode=new URLSearchParams(location.search).get("mode")==="stream"?"stream":"admin";
 document.body.classList.add(pageMode==="stream"?"stream-mode":"admin-mode");
-document.getElementById("tiktokBridgePanel").hidden=pageMode==="stream";
+const bridgePanel=document.getElementById("tiktokBridgePanel");if(bridgePanel){bridgePanel.hidden=pageMode==="stream";bridgePanel.style.setProperty("display",pageMode==="stream"?"none":"block","important");bridgePanel.style.setProperty("visibility",pageMode==="stream"?"hidden":"visible","important");}
 const $=id=>document.getElementById(id);
 const questions=[
 {q:"Türkiye'nin 5 büyük şehrini yaz!",answers:["İstanbul","Ankara","İzmir","Bursa","Antalya"]},
